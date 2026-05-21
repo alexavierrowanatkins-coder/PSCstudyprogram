@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PSC Training">
+<meta name="theme-color" content="#1B4F8A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>PSC Job Training — Georgia Power</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.6;background:#f2f1f6;color:#1c1c1e}
+#app{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.screen{display:none;flex:1;flex-direction:column;overflow:hidden}
+.screen.active{display:flex}
+.nav{background:#fff;border-bottom:0.5px solid rgba(0,0,0,0.12);padding:env(safe-area-inset-top) 0 0;flex-shrink:0}
+.nav-inner{padding:12px 16px;display:flex;align-items:center;gap:10px;min-height:52px}
+.nav-title{font-size:17px;font-weight:600;flex:1;color:#1c1c1e}
+.nav-sub{font-size:12px;color:#8e8e93;margin-top:1px}
+.back-btn{background:none;border:none;color:#1B4F8A;font-size:15px;padding:4px 0;display:flex;align-items:center;gap:4px;cursor:pointer;flex-shrink:0;font-family:inherit;font-weight:500}
+.back-btn:active{opacity:.6}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pad{padding:16px}
+/* Home header */
+.home-header{background:#1B4F8A;padding:env(safe-area-inset-top) 0 0;flex-shrink:0}
+.home-header-inner{padding:18px 16px 16px}
+.home-badge{font-size:11px;font-weight:600;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
+.home-title{font-size:22px;font-weight:700;color:#fff;margin-bottom:2px}
+.home-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:14px}
+.home-pb{height:6px;background:rgba(255,255,255,0.25);border-radius:3px;overflow:hidden}
+.home-pf{height:100%;background:#fff;border-radius:3px;transition:width .35s}
+.home-pl{font-size:12px;color:rgba(255,255,255,0.7);margin-top:5px}
+.section-label{font-size:12px;font-weight:600;color:#8e8e93;text-transform:uppercase;letter-spacing:0.06em;margin:4px 0 10px}
+/* Cards */
+.mod-card{background:#fff;border-radius:14px;padding:16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.mod-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mod-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.ib{background:#DBEAFE;color:#1B4F8A}
+.ia{background:#FEF3C7;color:#92400E}
+.ir{background:#FEE2E2;color:#991B1B}
+.ig{background:#D1FAE5;color:#065F46}
+.ip{background:#EDE9FE;color:#5B21B6}
+.it{background:#CCFBF1;color:#0F766E}
+.io{background:#FFEDD5;color:#9A3412}
+.mod-title{font-size:15px;font-weight:600;line-height:1.3}
+.mod-sub{font-size:12px;color:#8e8e93;margin-top:2px}
+/* Tags */
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;letter-spacing:0.02em}
+.tl{background:#DBEAFE;color:#1e3a5f}
+.tq{background:#FEF3C7;color:#78350F}
+.td{background:#D1FAE5;color:#065F46}
+.tk{background:#f2f1f6;color:#8e8e93}
+/* Buttons */
+.btn{border:none;border-radius:10px;padding:11px 10px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:opacity .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;line-height:1.3}
+.btn:active{transform:scale(0.97);opacity:.85}
+.bg{background:#f2f1f6;color:#1c1c1e}
+.bp{background:#1B4F8A;color:#fff}
+.bgn{background:#065F46;color:#fff}
+.bam{background:#92400E;color:#FEF3C7}
+.bred{background:#991B1B;color:#FEE2E2}
+.btn-full{width:100%;border-radius:12px;padding:15px;font-size:16px}
+.btn-dis{opacity:.35;pointer-events:none}
+/* Progress */
+.pb{height:5px;background:#e5e5ea;border-radius:3px;overflow:hidden}
+.pf{height:100%;background:#1B4F8A;border-radius:3px;transition:width .35s}
+/* Lesson */
+.lb{font-size:15px;line-height:1.65}
+.lb p{margin-bottom:12px}
+.lb strong{font-weight:600}
+.tip{background:#DBEAFE;border-left:3px solid #1B4F8A;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#1e3a5f;line-height:1.55}
+.warn{background:#FEF3C7;border-left:3px solid #D97706;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#78350F;line-height:1.55}
+.danger{background:#FEE2E2;border-left:3px solid #DC2626;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#7F1D1D;line-height:1.55}
+.ib2{background:#f2f1f6;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#3a3a3c;line-height:1.6}
+.gb{background:#D1FAE5;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#065F46;line-height:1.6}
+.vt{font-weight:700;color:#1B4F8A}
+.sr{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.sn{width:24px;height:24px;border-radius:50%;background:#1B4F8A;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.st{font-size:14px;line-height:1.5;flex:1}
+/* Quiz / Exam */
+.qmeta{font-size:11px;color:#8e8e93;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;font-weight:600}
+.qcount{font-size:13px;color:#8e8e93;margin-bottom:10px}
+.qpass{background:#f2f1f6;border-radius:8px;padding:8px 12px;font-size:12px;color:#8e8e93;margin-bottom:12px;text-align:center}
+.qtext{font-size:16px;font-weight:600;line-height:1.45;margin-bottom:14px;color:#1c1c1e}
+.pbox{background:#f2f1f6;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:#3a3a3c;line-height:1.6;max-height:180px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.opt{width:100%;text-align:left;padding:14px;margin-bottom:8px;border-radius:12px;font-size:14px;line-height:1.5;border:1px solid #e5e5ea;background:#fff;cursor:pointer;font-family:inherit;display:block}
+.opt:active{transform:scale(0.985)}
+.opt.correct{background:#D1FAE5;border-color:#059669;color:#065F46}
+.opt.wrong{background:#FEE2E2;border-color:#DC2626;color:#991B1B}
+.opt.reveal{background:#D1FAE5;border-color:#059669;color:#065F46}
+.opt.disabled{pointer-events:none}
+.exbox{background:#DBEAFE;border-left:3px solid #1B4F8A;border-radius:0 10px 10px 0;padding:12px 14px;margin-top:10px;font-size:13px;color:#1e3a5f;line-height:1.55}
+/* Results */
+.rscore{font-size:52px;font-weight:700;text-align:center;margin-bottom:4px;color:#1B4F8A}
+.rsub{font-size:14px;color:#8e8e93;text-align:center;margin-bottom:18px}
+.rpass{background:#D1FAE5;border-radius:12px;padding:14px;text-align:center;font-size:15px;font-weight:600;color:#065F46;margin-bottom:16px}
+.rfail{background:#FEE2E2;border-radius:12px;padding:14px;text-align:center;font-size:14px;color:#991B1B;margin-bottom:16px}
+.ritem{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid rgba(0,0,0,0.1);font-size:13px;color:#3a3a3c}
+/* Unlock areas */
+.ulocked{background:#fff;border-radius:14px;padding:20px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.uunlocked{background:#FEF3C7;border:1px solid #D97706;border-radius:14px;padding:18px;text-align:center}
+.ucomplete{background:#D1FAE5;border-radius:14px;padding:20px;text-align:center}
+.sim-banner{background:#1B4F8A;border-radius:14px;padding:18px;text-align:center;margin-bottom:10px}
+/* Sticky nav */
+.lnav{background:#fff;border-top:0.5px solid rgba(0,0,0,0.12);padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-shrink:0}
+.bact{background:#fff;border-top:0.5px solid rgba(0,0,0,0.12);padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));flex-shrink:0}
+.mod-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="home-header">
+    <div class="home-header-inner">
+      <div class="home-badge">Georgia Power</div>
+      <div class="home-title">PSC Job Training</div>
+      <div class="home-sub">Power Service Coordinator — Full Certification Course</div>
+      <div class="home-pb"><div class="home-pf" id="hfill" style="width:0%"></div></div>
+      <div class="home-pl" id="hpct">0% complete</div>
+    </div>
+  </div>
+  <div class="scroll pad">
+    <div class="section-label">Modules — complete in order</div>
+    <div id="modlist"></div>
+    <div id="simarea" style="margin-top:4px"></div>
+    <div id="examarea" style="margin-top:10px;padding-bottom:calc(20px + env(safe-area-inset-bottom))"></div>
+  </div>
+</div>
+
+<!-- LEARN -->
+<div id="screen-learn" class="screen">
+  <div class="nav"><div class="nav-inner">
+    <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+    <div style="flex:1"><div class="nav-title" id="ltitle"></div><div class="nav-sub" id="lsub"></div></div>
+  </div></div>
+  <div class="scroll pad" id="lbody"></div>
+  <div class="lnav" id="lnav"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="nav"><div class="nav-inner">
+    <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+    <div style="flex:1"><div class="nav-title" id="qtitle"></div></div>
+  </div></div>
+  <div class="scroll pad" id="qbody"></div>
+  <div class="bact" id="qact" style="display:none"></div>
+</div>
+
+<!-- SIM -->
+<div id="screen-sim" class="screen">
+  <div class="nav"><div class="nav-inner">
+    <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+    <div style="flex:1"><div class="nav-title">PSC Simulation Test</div><div class="nav-sub">EEI-Style · 20 questions · 100% required</div></div>
+  </div></div>
+  <div class="scroll pad" id="sbody"></div>
+  <div class="bact" id="sact" style="display:none"></div>
+</div>
+
+<!-- EXAM -->
+<div id="screen-exam" class="screen">
+  <div class="nav"><div class="nav-inner">
+    <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+    <div style="flex:1"><div class="nav-title">Final Certification Exam</div><div class="nav-sub">25 questions · 100% required</div></div>
+  </div></div>
+  <div class="scroll pad" id="ebdy"></div>
+  <div class="bact" id="eact" style="display:none"></div>
+</div>
+
+</div>
+<script>
+// ═══════════════════════════════════════════════════════════════
+// COURSE DATA
+// ═══════════════════════════════════════════════════════════════
+const MODS = [
+ {
+  id:'ps101', title:'Power Systems 101', icon:'ti-bolt', ic:'ib', lessons:[
+   {title:'How electricity is generated and delivered',html:`
+    <p>As a PSC at Georgia Power, you are responsible for the safe and reliable delivery of electricity to 2.7 million customers across Georgia. Before you can manage that system, you must understand how it works from end to end.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">The 4-stage power delivery chain:</div>
+     <div class="sr"><div class="sn">1</div><div class="st"><strong>Generation</strong> — Power plants burn fuel or use renewable sources to spin turbines connected to generators. Georgia Power uses natural gas, coal, nuclear (Plant Vogtle), hydroelectric, and solar sources.</div></div>
+     <div class="sr"><div class="sn">2</div><div class="st"><strong>Transmission</strong> — Generators produce electricity at medium voltage. Transformers step it up to very high voltage (115kV–500kV) for efficient long-distance travel over transmission lines. Managed by System Operators, not PSCs.</div></div>
+     <div class="sr"><div class="sn">3</div><div class="st"><strong>Substation / Transformation</strong> — At substations near communities, large transformers step transmission voltage DOWN to distribution voltage (12.47kV or 25kV). This is the handoff point between transmission and distribution.</div></div>
+     <div class="sr"><div class="sn">4</div><div class="st"><strong>Distribution</strong> — Power travels on distribution feeders (the lines on poles or underground) through neighborhoods. At each customer's location, a smaller transformer steps voltage down to 120/240V for home use.</div></div>
+    </div>
+    <div class="tip">As a PSC, your domain is <strong>distribution</strong> — the 12kV and 25kV system that serves customers. You control switching, manage outages, and coordinate crews on this network every shift.</div>`},
+   {title:'Voltage levels and why they matter',html:`
+    <p>Voltage is electrical pressure — higher voltage moves power more efficiently over long distances but requires greater safety precautions. As a PSC, you must instantly recognize what voltage level you're dealing with because it determines every safety procedure.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Voltage levels in Georgia Power's system:</div>
+     <div style="margin-bottom:8px"><span class="vt">500kV / 230kV / 115kV</span> — Transmission. High-voltage backbone. Managed by Transmission System Operators. PSCs do not operate this equipment.</div>
+     <div style="margin-bottom:8px"><span class="vt">12.47kV (12,470V)</span> — Primary distribution. The most common feeder voltage in Georgia Power's territory. The lines running on poles down your street. THIS IS YOUR SYSTEM.</div>
+     <div style="margin-bottom:8px"><span class="vt">25kV (24,900V)</span> — Higher primary distribution voltage used in some areas of Georgia Power's territory. Same rules apply as 12.47kV.</div>
+     <div><span class="vt">120V / 240V</span> — Secondary service voltage. What enters homes and businesses. Not managed by PSCs — this is the customer's side of the meter.</div>
+    </div>
+    <div class="danger"><strong>12,470 volts is 104 times the voltage of a standard wall outlet.</strong> A distribution line carries enough energy to vaporize the human body on contact. No work on or near energized distribution lines occurs without proper safety procedures, clearances, and personal protective equipment.</div>
+    <p>When a crew lead says a line is "hot" or "energized," they mean it is at primary distribution voltage — 12kV or 25kV. Never assume a line is de-energized. Always verify.</p>`},
+   {title:'The Georgia Power distribution system',html:`
+    <p>Georgia Power's distribution system is one of the most complex in the Southeast. Understanding its structure helps you know who does what and why your role exists.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Key structural elements:</div>
+     <div style="margin-bottom:8px"><span class="vt">Substations</span> — The connection points between transmission and distribution. Each substation contains power transformers, circuit breakers, and switching equipment. Georgia Power has hundreds of substations across the state. Each substation feeds multiple distribution feeders.</div>
+     <div style="margin-bottom:8px"><span class="vt">Feeders (Distribution Circuits)</span> — The primary distribution lines branching out from substations. Each feeder is identified by its substation name and number (e.g., "Tucker 4" = Feeder 4 from Tucker Substation). A feeder can serve 500–4,000+ customers.</div>
+     <div style="margin-bottom:8px"><span class="vt">Laterals</span> — Smaller branch lines that tap off the main feeder to serve specific streets or neighborhoods. Each lateral is protected by its own fuse.</div>
+     <div><span class="vt">Service drops</span> — The individual connection from the distribution line (or transformer) to each customer's meter.</div>
+    </div>
+    <div class="tip"><strong>Know your feeders.</strong> The single most important geographic knowledge a PSC has is knowing which customers are on which feeder. When Tucker Feeder 4 trips, you need to instantly know: how many customers, any critical accounts, what switching options are available, and who to dispatch.</div>`},
+   {title:'AC power, frequency, and distributed generation',html:`
+    <p>The electricity on the Georgia Power grid is <strong>Alternating Current (AC)</strong> at <strong>60 Hz</strong> — the current reverses direction 60 times per second. This is the North American standard. Understanding AC fundamentals helps you understand system behavior during faults and switching.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Why 60 Hz matters to a PSC:</div>
+     <div style="margin-bottom:8px">When two energized sections are connected by closing a switch, they must be <strong>in phase</strong> — their AC cycles must be synchronized. Closing a switch between two out-of-phase sources causes a massive fault. This is why paralleling procedures are strictly controlled.</div>
+     <div>Most automatic restoration switching (closing N.O. switches) in distribution is done when one side is de-energized — avoiding the phase-matching issue entirely.</div>
+    </div>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Distributed Generation (DG) — a critical safety issue:</div>
+     <div style="margin-bottom:6px">More customers now have solar panels, battery storage, and small generators. These systems can feed power <strong>back onto the distribution system</strong> even when the utility has de-energized the line — this is called <span class="vt">backfeed</span>.</div>
+     <div>A lineman who contacts a "de-energized" line that is being backfed by a customer solar system can be electrocuted. As a PSC, you MUST check the DG customer registry before issuing any clearance.</div>
+    </div>
+    <div class="danger"><strong>Backfeed is a leading cause of lineman fatalities.</strong> Never issue a clearance without verifying DG status for the affected section. Zero voltage on a meter is not sufficient — the meter must be in the right location AND DG sources must be confirmed absent or disconnected.</div>`}
+  ],
+  quiz:[
+   {q:"What is the primary distribution voltage used by Georgia Power on most neighborhood feeders?",opts:["500kV","115kV","12.47kV","240V","480V"],a:2,ex:"Georgia Power's primary distribution feeders typically operate at 12.47kV (12,470 volts). This is stepped down from transmission voltage at substations, and then stepped down again to 120/240V at customer transformers."},
+   {q:"A PSC issues a switching order to de-energize a section of feeder for tree trimming. The field crew's voltage meter reads zero. Is it safe to issue the clearance?",opts:["Yes — zero voltage confirms the line is safe","No — the PSC must also verify that no distributed generation sources in the section could backfeed the line before issuing a clearance","Yes — once the switch is open, backfeed is physically impossible","No — the supervisor must approve every clearance","Yes — tree trimming doesn't require a full clearance"],a:1,ex:"A zero voltage reading alone is not sufficient. Solar panels and battery systems can backfeed onto a de-energized section if their disconnect devices have not operated properly. The PSC must check the DG customer registry for that section before issuing any clearance. This is a life-safety requirement, not a procedural formality."},
+   {q:"Tucker Feeder 4 serves 1,200 customers and trips offline. As a PSC, your FIRST priority should be:",opts:["Call all 1,200 customers to notify them","Replace the tripped circuit breaker at the substation","Assess the situation — check SCADA for fault indicator data, identify affected customers and critical accounts, and evaluate switching options before committing resources","Dispatch a crew immediately to patrol the entire feeder","Contact the transmission operator for assistance"],a:2,ex:"Effective outage response starts with assessment, not action. Check SCADA fault indicators to locate the fault, identify critical accounts in the outage, and evaluate switching options (N.O. switches) before dispatching crew. Rushing to action without situational awareness leads to inefficient response and potential safety errors."},
+   {q:"Which statement about distribution feeders is correct?",opts:["Each feeder serves exactly 100 customers","Feeders are identified by customer count, not name or number","A feeder is a distribution circuit branching from a substation, identified by its substation name and number (e.g., Tucker 4), that can serve hundreds to thousands of customers","Feeders operate at transmission voltage (115kV+)","PSCs do not manage feeder operations"],a:2,ex:"A feeder (distribution circuit) branches from a substation and delivers power to a geographic area. It's identified by its substation name and number. Knowing which customers are on which feeder — including critical accounts and switching options — is one of the most fundamental PSC competencies."},
+   {q:"What is 'backfeed' and why is it dangerous?",opts:["The reverse flow of billing information from customers to the utility","Power flowing back onto a utility line from customer-owned generation (solar, generators) on a section the PSC believes is de-energized — which can electrocute a lineman who contacts the 'dead' line","A method of restoring power by routing electricity backward through the system","An alarm type in SCADA indicating low voltage","A type of switching error where a switch is closed in the wrong direction"],a:1,ex:"Backfeed occurs when customer-owned generation (most commonly solar panels with grid-tied inverters) continues to feed AC power onto a section that has been switched off from the utility side. A lineman who contacts that section, believing it dead, can be electrocuted. PSCs must check DG customer records before issuing any clearance — zero voltage on a meter does not guarantee no backfeed."}
+  ]
+ },
+ {
+  id:'equip', title:'Distribution Equipment', icon:'ti-tools', ic:'ia', lessons:[
+   {title:'Transformers — types and function',html:`
+    <p>Transformers change voltage levels using electromagnetic induction. They are the most common piece of equipment in the distribution system, and understanding them helps you quickly diagnose outage causes and estimate restoration times.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Distribution transformer types:</div>
+     <div style="margin-bottom:10px"><span class="vt">Pole-top (overhead) transformer</span> — The gray cylinder on utility poles. Steps 12.47kV down to 120/240V for residential service. Typically serves 1–10 homes. When it fails, a small cluster of customers loses power. Signs of failure: loud boom, flash, smoke, oil spill, visible burn marks.</div>
+     <div style="margin-bottom:10px"><span class="vt">Pad-mounted transformer</span> — Green or gray locked metal cabinet at ground level. Used in underground residential subdivisions and commercial areas. Steps 12kV down to 120/240V or higher for commercial. NEVER open the cabinet — 12,000 volts inside.</div>
+     <div><span class="vt">Substation transformer (power transformer)</span> — Very large oil-filled transformer inside a substation. Steps 115kV transmission voltage down to 12.47kV or 25kV distribution voltage. A failure here can affect an entire substation's feeders — tens of thousands of customers. Highest priority event.</div>
+    </div>
+    <div class="tip">Transformer failure pattern recognition: 1 customer = service entrance fuse. 1–10 customers = pole-top transformer. 500–5,000 customers = feeder circuit breaker trip. 10,000+ customers = substation transformer failure. Match the scale to the likely cause.</div>`},
+   {title:'Switches — types and operation',html:`
+    <p>Switches are the PSC's primary tool for controlling where power flows. You'll authorize switch operations dozens of times per shift. Understanding each type prevents dangerous errors.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Primary switch types:</div>
+     <div style="margin-bottom:10px"><span class="vt">Circuit breaker (at substation)</span> — Automatically opens when it detects a fault on the feeder, removing the entire feeder from service. Can interrupt fault current safely. When a feeder "trips," the breaker has opened. Restoration starts by evaluating whether to reclose it.</div>
+     <div style="margin-bottom:10px"><span class="vt">Recloser</span> — An automatic circuit breaker installed in the field (on a pole or underground). Detects faults, opens, waits, and tries to reclose automatically — typically 3 attempts. Designed to restore momentary faults without crew dispatch. If all attempts fail, it "locks open," indicating a permanent fault.</div>
+     <div style="margin-bottom:10px"><span class="vt">Sectionalizing switch</span> — Manual or remote-controlled switch that divides a feeder into sections. Used to isolate faulted sections during restoration switching. Does NOT interrupt fault current — must be opened with no load or in de-energized conditions (unless it's a load-break switch).</div>
+     <div><span class="vt">Normally-Open (N.O.) tie switch</span> — A switch that sits open under normal operations. It connects two adjacent feeders and can be closed to restore customers from an alternate source when their primary feeder is out. Closing it "ties" the two feeders together.</div>
+    </div>
+    <div class="warn"><strong>Load-break vs. non-load-break:</strong> A load-break switch can safely open under load (with current flowing). A non-load-break switch must only be operated when no current is flowing through it. Operating a non-load-break switch under load can destroy the switch and injure personnel. The field crew must know which type they have before operating.</div>`},
+   {title:'Fuses and protective coordination',html:`
+    <p>Fuses are sacrificial protective devices — they blow to protect more valuable downstream equipment. Understanding how fuses coordinate is fundamental to diagnosing outage location and scope.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Distribution fuse types:</div>
+     <div style="margin-bottom:10px"><span class="vt">Cutout (expulsion) fuse</span> — The most common distribution fuse. Mounted on a pole on a pivot. When it blows, the fuse tube drops down visibly — linemen can see a blown cutout from the ground. Must be replaced manually. Found on lateral taps and at distribution transformers.</div>
+     <div style="margin-bottom:10px"><span class="vt">Current-limiting fuse</span> — Enclosed fuse used in underground systems and padmounted equipment. Faster-acting than cutouts. Cannot be seen to determine blow status — crew must test with a meter.</div>
+    </div>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Protective coordination concept:</div>
+     <div style="margin-bottom:6px">The distribution protection system is designed in layers: the <strong>smallest, most downstream</strong> fuse blows first, protecting upstream equipment. This means:</div>
+     <div style="margin-bottom:4px">→ A fault on a customer transformer blows the <strong>transformer fuse</strong> → 1–5 customers affected</div>
+     <div style="margin-bottom:4px">→ A fault on a lateral blows the <strong>lateral fuse</strong> → 5–100 customers affected</div>
+     <div>→ A fault that exceeds lateral fuse rating trips the <strong>feeder recloser or breaker</strong> → hundreds to thousands affected</div>
+    </div>
+    <div class="tip">When diagnosing an outage, the number of affected customers tells you which protective device operated. Small group = fuse. Large group on one feeder = breaker or recloser.</div>`},
+   {title:'Underground vs. overhead systems',html:`
+    <p>Georgia Power serves customers through both overhead and underground systems. The type of system determines how outages happen, how quickly you can restore them, and what crew resources you need.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Overhead system characteristics:</div>
+     <div style="margin-bottom:5px">✓ Faults are usually visible — downed wires, burned poles, broken insulators</div>
+     <div style="margin-bottom:5px">✓ Faster and cheaper to repair once crew arrives</div>
+     <div style="margin-bottom:5px">✓ Blown cutout fuses visible from the ground</div>
+     <div style="margin-bottom:5px">✗ Vulnerable to storms, trees, vehicles hitting poles, animals, ice loading</div>
+     <div style="margin-bottom:12px">✗ More frequent outages</div>
+     <div style="font-weight:600;margin-bottom:8px">Underground system characteristics:</div>
+     <div style="margin-bottom:5px">✓ Protected from weather and tree contact</div>
+     <div style="margin-bottom:5px">✓ Much fewer outages — suitable for newer subdivisions and urban cores</div>
+     <div style="margin-bottom:5px">✗ Faults are invisible — require specialized locating equipment (TDR/thumper)</div>
+     <div style="margin-bottom:5px">✗ Fault locating alone can take 1–4 hours. Excavation adds more. Splicing adds more.</div>
+     <div>✗ Total underground cable fault restoration time: often 4–12+ hours</div>
+    </div>
+    <div class="warn">When you receive a trouble call involving an underground section, immediately set realistic expectations internally and externally. Do not give a 2-hour ETR for an underground cable fault. Set 4–8 hours as a starting estimate and update frequently.</div>`}
+  ],
+  quiz:[
+   {q:"A customer calls reporting a power outage. Field crew arrives and observes a blown cutout fuse on the lateral tap with no visible physical damage to the line. What is the most likely cause and next action?",opts:["A substation transformer failure — dispatch a specialized transformer crew","A temporary fault (likely animal contact or momentary tree contact) caused the fuse to blow. Replace the fuse, restore power, and monitor for reoccurrence.","The customer's home wiring is faulty — refer them to an electrician","A circuit breaker at the substation has tripped — attempt remote reclose","Underground cable failure — dispatch a cable locating crew"],a:1,ex:"A blown lateral fuse with no visible damage is the classic signature of a temporary fault — most commonly an animal (squirrel, bird) contacting the transformer or lateral line. The fuse did its job: it blew to protect the transformer and upstream equipment. Replace the fuse, restore power. If it blows again immediately, there's a permanent fault requiring investigation."},
+   {q:"What is the critical operational difference between a load-break switch and a non-load-break switch?",opts:["Load-break switches are used only underground; non-load-break switches are overhead only","A load-break switch can safely be opened while current is flowing; a non-load-break switch must only be operated when no current is flowing through it","Non-load-break switches are faster to operate","Load-break switches require special keys; non-load-break switches use standard keys","There is no meaningful operational difference"],a:1,ex:"This distinction is critical for crew safety. A non-load-break switch operated under load will arc violently, potentially destroying the switch and injuring the operator. Before authorizing any switch operation, the PSC and crew must confirm whether the switch is load-break capable. If not, the section must be de-loaded first."},
+   {q:"A recloser on Feeder 3 has locked open after 3 automatic reclose attempts. What does this tell you?",opts:["The recloser's batteries need replacement","The fault is on a different feeder — the recloser locked open for safety","A permanent fault exists on the feeder downstream of the recloser. The recloser tried 3 times to restore power automatically, concluded the fault is permanent, and locked open. A crew must locate and repair the fault.","The recloser needs to be manually reset — there is no fault","This indicates a transmission system issue, not distribution"],a:2,ex:"Reclosers are designed to restore power after temporary faults (like a tree branch touching a wire momentarily). If the fault is still present on each reclose attempt, the recloser locks open after 3 tries. This is a definitive signal that a permanent fault exists downstream. A crew must patrol and locate the fault before the recloser can be reset."},
+   {q:"You receive a trouble call: 'There's a burning smell and a loud hum from a green metal box in my backyard. Eight of us on the street lost power.' What equipment has most likely failed and what action do you take?",opts:["Substation transformer failure — activate major event protocols","A pad-mounted transformer has likely failed. Dispatch a crew to investigate and replace the unit. Advise the caller to stay away from the box — it contains 12,000 volts on the primary side.","A circuit breaker has tripped at the substation — attempt remote reclose","An overhead transformer has failed — dispatch a bucket truck crew","Underground cable failure — dispatch cable locating crew"],a:1,ex:"All the clues point to a pad-mounted transformer failure: burning smell, humming, small cluster of customers (8), newer subdivision setting (green box in backyard = pad-mounted transformer). The correct response is crew dispatch to investigate and replace the transformer. The green box must NEVER be opened by anyone other than qualified utility personnel — it contains 12,000 volts."},
+   {q:"An underground cable fault has been confirmed on a residential feeder. What is the most accurate ETR to provide?",opts:["15–30 minutes — underground repairs are faster since you don't need bucket trucks","1–2 hours — similar to overhead line repair","4–12 hours or more — underground faults require cable fault locating with specialized equipment, excavation, and cable splicing or replacement","The ETR is the same regardless of overhead vs. underground","Underground faults cannot be repaired; customers must wait for new cable to be installed"],a:2,ex:"Underground cable fault restoration is significantly more complex than overhead line repair. The crew must: (1) locate the fault with TDR/thumper equipment (1–4 hours), (2) excavate to expose the cable (1–3 hours), (3) splice or replace the damaged section (1–3 hours). Setting realistic expectations from the start — 4–12+ hours — prevents the trust-damaging scenario of repeatedly revising an optimistic ETR."}
+  ]
+ },
+ {
+  id:'outage', title:'Outage Management', icon:'ti-alert-triangle', ic:'ir', lessons:[
+   {title:'Outage classification and scope',html:`
+    <p>Every outage you handle must be quickly classified. Classification determines your response protocol, crew dispatch priority, and customer communication approach. Getting classification wrong leads to misallocated resources and delayed restoration.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Outage classifications:</div>
+     <div style="margin-bottom:8px"><span class="vt">Momentary outage</span> — Automatic restoration within 1–5 minutes, typically from a recloser operation. Power blinks but returns. OMS tracks these separately. Usually no crew dispatch needed.</div>
+     <div style="margin-bottom:8px"><span class="vt">Sustained outage (non-storm)</span> — Does not restore automatically. Requires crew dispatch and manual repair. Standard response protocols apply.</div>
+     <div style="margin-bottom:8px"><span class="vt">Planned outage</span> — Scheduled de-energization for maintenance, construction, or infrastructure replacement. Customers notified in advance (24–72 hours). PSC issues switching orders and clearances per the work plan.</div>
+     <div style="margin-bottom:8px"><span class="vt">Major Event / Storm outage</span> — Large-scale, multiple simultaneous outages from weather events. Storm protocols activate at defined thresholds. Mutual aid crews may be requested. Executive-level reporting required.</div>
+    </div>
+    <div class="tip"><strong>OMS outage prediction:</strong> When customers call in an outage, the OMS automatically groups calls by likely common cause using the network model. It will show you a predicted outage location — often before the first crew arrives. Learn to read and trust (but verify) these predictions.</div>`},
+   {title:'The outage response process',html:`
+    <p>Consistent process is what separates controlled, efficient outage response from reactive chaos. Every outage, no matter how routine or severe, follows the same fundamental sequence.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Standard outage response sequence:</div>
+     <div class="sr"><div class="sn">1</div><div class="st"><strong>Detect and classify.</strong> SCADA alarm and/or OMS prediction. Determine: what tripped (feeder, recloser, fuse)? How many customers? Any critical accounts?</div></div>
+     <div class="sr"><div class="sn">2</div><div class="st"><strong>Locate the fault.</strong> Use SCADA fault indicators, OMS call grouping, and field crew observations to narrow down the fault location as precisely as possible before dispatching.</div></div>
+     <div class="sr"><div class="sn">3</div><div class="st"><strong>Evaluate switching options first.</strong> Can you restore any customers via N.O. switch without waiting for repairs? Always look for switching opportunities before committing all resources to crew dispatch.</div></div>
+     <div class="sr"><div class="sn">4</div><div class="st"><strong>Dispatch appropriate crew.</strong> Match the crew type to the fault type: lineman with bucket truck for overhead, cable crew for underground, transformer crew for transformer failure.</div></div>
+     <div class="sr"><div class="sn">5</div><div class="st"><strong>Set and communicate ETR.</strong> Based on fault type and crew availability, set a realistic ETR in OMS. This feeds automated customer notifications.</div></div>
+     <div class="sr"><div class="sn">6</div><div class="st"><strong>Monitor and update.</strong> Update ETR as conditions change. Notify critical accounts if outage extends beyond thresholds. Brief supervisor on major events.</div></div>
+     <div class="sr"><div class="sn">7</div><div class="st"><strong>Document everything.</strong> Every action in OMS, SCADA, and shift log. If it's not documented, it didn't happen.</div></div>
+    </div>`},
+   {title:'Critical accounts and medical customers',html:`
+    <p>Certain customers cannot tolerate extended power outages. Georgia Power maintains priority customer lists that directly affect your response priorities every shift.</p>
+    <div class="danger"><strong>Critical accounts include:</strong> Hospitals, emergency dispatch centers (911), fire and police stations, water and wastewater treatment plants, nursing homes and assisted living facilities, correctional facilities, customers on registered life-sustaining medical equipment, major industrial facilities with safety-critical processes.</div>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Required actions when a critical account is in an outage:</div>
+     <div class="sr"><div class="sn">1</div><div class="st">Immediately flag in OMS. Critical account alert visible to all operators and dispatch.</div></div>
+     <div class="sr"><div class="sn">2</div><div class="st">Notify your supervisor immediately — critical account outages require supervisor awareness regardless of time of day or night.</div></div>
+     <div class="sr"><div class="sn">3</div><div class="st">Prioritize restoration — switching or crew dispatch to restore critical accounts ahead of general customers with similar outage scope.</div></div>
+     <div class="sr"><div class="sn">4</div><div class="st">Direct contact with the facility if outage extends beyond the required threshold. Document every contact attempt and outcome.</div></div>
+    </div>
+    <div class="tip"><strong>Medical baseline customers</strong> (registered home life-support equipment users) are flagged in the customer information system. During any outage in their area, OMS will alert you. Attempt outbound contact and document thoroughly — these customers may not survive extended outages without power for their equipment.</div>`},
+   {title:'ETR accuracy and customer communication',html:`
+    <p>The Estimated Time of Restoration (ETR) is your most powerful customer communication tool — and your greatest liability if misused. Customers, media, and management track ETR accuracy. Repeated revisions erode trust faster than almost anything else.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">ETR guidelines by fault type:</div>
+     <div style="margin-bottom:6px"><span class="vt">Blown fuse, no damage:</span> 1–2 hours (crew travel + 30 min replacement)</div>
+     <div style="margin-bottom:6px"><span class="vt">Downed overhead line:</span> 2–5 hours (depends on damage length and access)</div>
+     <div style="margin-bottom:6px"><span class="vt">Transformer failure (pole-top):</span> 3–6 hours (equipment transport + replacement)</div>
+     <div style="margin-bottom:6px"><span class="vt">Transformer failure (substation):</span> 8–48 hours (major logistics event)</div>
+     <div style="margin-bottom:6px"><span class="vt">Underground cable fault:</span> 4–12+ hours (locate + excavate + splice)</div>
+     <div><span class="vt">Major storm damage:</span> 24–72+ hours for extensive infrastructure damage</div>
+    </div>
+    <div class="warn"><strong>The ETR trap:</strong> Never give an optimistic ETR to make a customer feel better. If you say 2 hours and it takes 6, you've given the customer false hope twice — once with the ETR and once when they see it's not fixed at the promised time. It is better to say: "I cannot give you an accurate ETR yet. I'll update you within the hour as our crew assesses the damage."</div>`}
+  ],
+  quiz:[
+   {q:"You have an outage affecting 300 customers. One of the affected accounts is a nursing home with 80 residents. What is your immediate required action beyond standard outage response?",opts:["Treat it the same as any residential outage of similar size","Immediately flag the nursing home as a critical account in OMS, notify your supervisor, and prioritize restoration switching or crew dispatch to restore their service above the general customer population","Wait to see if the nursing home has a backup generator before escalating","Notify the nursing home administrator only if the outage exceeds 4 hours","Nursing homes are not classified as critical accounts — hospitals only"],a:1,ex:"Nursing homes are critical accounts. Elderly residents depend on powered medical equipment, climate control, and facility operations for their safety. The required immediate actions are: flag in OMS, notify supervisor, and prioritize restoration. This happens regardless of whether the facility has a backup generator — you do not know if their generator is operational or sufficient."},
+   {q:"The OMS predicts a fault on the lateral tap feeding Oak Street. Three calls have come in from that street. One call also came in from Pine Street, which is on a different lateral on the same feeder. How do you interpret this?",opts:["The entire feeder has tripped — Pine Street's call confirms a feeder-wide issue","The OMS prediction is likely correct — Oak Street lateral fuse has blown. The Pine Street customer's outage is likely a separate, unrelated issue (possibly their own transformer or service fuse) and should be opened as a separate OMS incident.","Both laterals have blown fuses — dispatch two crews simultaneously","The feeder circuit breaker has tripped — attempt remote reclose","Ignore the Pine Street call until the Oak Street issue is resolved"],a:1,ex:"OMS groups calls from the same predicted fault location together. When a call comes from a location that doesn't fit the predicted fault pattern (different lateral, different part of the feeder), it's likely a separate, independent outage — not part of the same fault. Opening it as a separate incident ensures it gets proper tracking, crew dispatch, and ETR. Don't assume all simultaneous calls share the same cause."},
+   {q:"Which of the following is the BEST description of when to provide an ETR to customers?",opts:["Always give an ETR within 5 minutes of an outage — even if you have no information yet","Never give an ETR — let customers call back for updates","Provide a realistic ETR based on the known fault type and crew status. If you don't have enough information, say so honestly and commit to an update time rather than giving an ETR you're not confident in.","Always give the shortest possible ETR to keep customers calm","ETRs are only required for critical accounts"],a:2,ex:"ETR accuracy is critical to customer trust and company reputation. The right approach is to give a realistic ETR based on available information, and update it promptly when conditions change. If you don't have enough information yet, say: 'I cannot give you an accurate ETR at this time — I'll update you in [specific time].' This is far better than a wrong ETR that must be repeatedly revised."},
+   {q:"During outage response, why should a PSC evaluate switching options BEFORE committing crew resources to fault repair?",opts:["Switching is always safer than sending a crew","Restoration switching (closing N.O. switches to pick up customers from an alternate feeder) can restore the majority of customers in minutes — before a crew has even driven to the location. It maximizes customers restored per unit of time.","Switching eliminates the need for crew dispatch entirely","Regulations require switching before crew dispatch","Switching is faster because crews are usually unavailable"],a:1,ex:"Restoration switching is the PSC's most powerful immediate tool. By isolating the faulted section and closing an N.O. switch, you can often restore 60–80% of affected customers in 10–20 minutes — while the crew is still en route to repair the fault. This dramatically improves customer metrics (SAIDI/SAIFI) and customer satisfaction. Always evaluate switching first."},
+   {q:"A medical baseline customer (home life-support equipment) lives in an area where 45 customers have lost power due to a blown lateral fuse. What additional step must the PSC take that is NOT required for standard outages?",opts:["Dispatch a second crew to prioritize the medical customer's restoration","Check OMS for the medical baseline flag, attempt direct outbound contact with the customer, document all contact attempts and outcomes, and ensure supervisor awareness","Medical baseline customers are handled by customer service, not PSCs","Only take additional action if the outage exceeds 2 hours","No additional steps — treat this as a standard outage"],a:1,ex:"Medical baseline customers have registered life-support equipment with Georgia Power because extended outages can be life-threatening. Required additional steps include: checking OMS for the flag, attempting direct contact with the customer to verify their status and generator availability, documenting all contact attempts (with timestamps), and supervisor notification. This is a life-safety obligation, not optional procedure."}
+  ]
+ },
+ {
+  id:'switching', title:'Switching & Isolation', icon:'ti-switch', ic:'ig', lessons:[
+   {title:'Switching orders — structure and purpose',html:`
+    <p>A switching order is the most important safety document in distribution operations. It is a formal, written sequence of steps used to safely change the configuration of the electrical system — de-energizing equipment for work, restoring power after an outage, or reconfiguring the system for maintenance.</p>
+    <div class="danger"><strong>No switching operation may be performed without a completed, authorized switching order.</strong> Improvised, unplanned, or undocumented switching operations have caused equipment damage, extended outages, and fatalities. This rule has no exceptions.</div>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">A switching order must contain:</div>
+     <div style="margin-bottom:6px">• Purpose of the switching (work order reference, reason)</div>
+     <div style="margin-bottom:6px">• Full identification of every piece of equipment to be operated (name, location, circuit ID)</div>
+     <div style="margin-bottom:6px">• Every step listed in exact sequence</div>
+     <div style="margin-bottom:6px">• Verification steps after each operation</div>
+     <div style="margin-bottom:6px">• Name of the PSC who authorized it</div>
+     <div style="margin-bottom:6px">• Name of the operator who will perform each step</div>
+     <div>• Timestamps for every step as executed</div>
+    </div>
+    <div class="tip"><strong>Read-back is mandatory for every step.</strong> The PSC reads the step. The operator reads it back verbatim. The PSC confirms. The operator executes. Skip this and you create the conditions for a fatal switching error.</div>`},
+   {title:'Clearances — issuing and managing',html:`
+    <p>A clearance is the formal authorization given to a crew to work on equipment that has been de-energized. It is a life-safety document. No crew member may work on de-energized distribution equipment without a valid, active clearance.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">The clearance process, step by step:</div>
+     <div class="sr"><div class="sn">1</div><div class="st"><strong>De-energize.</strong> Open all switching devices (switches, breakers) that could supply energy to the work area. Follow the switching order.</div></div>
+     <div class="sr"><div class="sn">2</div><div class="st"><strong>Block/Lock in SCADA.</strong> Apply system blocks to all opened devices so they cannot be remotely operated while the crew is working.</div></div>
+     <div class="sr"><div class="sn">3</div><div class="st"><strong>Verify DG.</strong> Confirm no distributed generation sources (solar, generators) in the section can backfeed the work area.</div></div>
+     <div class="sr"><div class="sn">4</div><div class="st"><strong>Verify voltage.</strong> Crew confirms no voltage at the work location with a calibrated meter.</div></div>
+     <div class="sr"><div class="sn">5</div><div class="st"><strong>Issue clearance.</strong> Give the crew lead the clearance number, confirm exact limits of the cleared section (where the clearance begins and ends), and log it in OMS.</div></div>
+     <div class="sr"><div class="sn">6</div><div class="st"><strong>Track it.</strong> The clearance remains active — and its equipment cannot be restored — until formally released by the same crew lead who took it.</div></div>
+    </div>
+    <div class="danger"><strong>Clearance boundaries are absolute.</strong> A crew may NEVER work outside the boundaries of their clearance. If work scope expands, the clearance must be formally modified. Working outside clearance boundaries has caused electrocutions.</div>`},
+   {title:'Lockout/Tagout (LOTO)',html:`
+    <p>LOTO (Lockout/Tagout) is an OSHA-mandated safety procedure ensuring that hazardous energy is controlled before anyone works on equipment. In distribution operations, LOTO ensures a distribution line cannot be re-energized while a crew is working on it.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">LOTO components:</div>
+     <div style="margin-bottom:8px"><span class="vt">Physical lock (padlock)</span> — Applied by the crew lead to the operating mechanism of every opened switch and breaker. Only the individual who applied the lock may remove it. If multiple workers are on the job, each worker applies their own lock — the equipment cannot be restored until ALL locks are removed.</div>
+     <div style="margin-bottom:8px"><span class="vt">Danger tag</span> — A highly visible red "DANGER — DO NOT OPERATE" tag affixed to every locked device. Provides visual warning to anyone approaching the equipment.</div>
+     <div><span class="vt">System block (PSC side)</span> — The PSC applies a software block in SCADA to every switch or breaker covered by the clearance. This prevents remote operation of the device even if someone accidentally clicks on it in the control system.</div>
+    </div>
+    <div class="danger"><strong>Before restoring any device after a clearance release, the PSC must verify:</strong><br>1. Clearance formally released by the crew lead who took it.<br>2. All LOTO locks and tags removed and accounted for.<br>3. No other clearances overlap the section being restored.<br>4. System blocks removed from SCADA.<br><br>Energizing a section with a crew still on it is potentially fatal. This verification sequence is non-negotiable.</div>`},
+   {title:'Restoration switching — isolate and tie',html:`
+    <p>Restoration switching is the PSC's most powerful tool during outage response. The goal: restore as many customers as possible as quickly as possible by rerouting power through alternate paths — without waiting for physical repairs to be completed.</p>
+    <div class="tip"><strong>Core concept — Isolate and Tie:</strong> (1) Isolate the faulted section by opening sectionalizing switches around it. (2) Tie the healthy sections to alternate power sources by closing N.O. switches. Customers on healthy sections restore immediately.</div>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Restoration switching sequence:</div>
+     <div class="sr"><div class="sn">1</div><div class="st">Identify the faulted section using SCADA fault indicators and field reports.</div></div>
+     <div class="sr"><div class="sn">2</div><div class="st">Identify sectionalizing switches on both sides of the fault.</div></div>
+     <div class="sr"><div class="sn">3</div><div class="st">Open sectionalizing switches to isolate the faulted section. Healthy sections beyond the fault now have no source.</div></div>
+     <div class="sr"><div class="sn">4</div><div class="st"><strong>Verify receiving feeder capacity.</strong> The adjacent feeder that will pick up transferred load must have headroom. Never close an N.O. switch without confirming the receiving feeder can handle the additional load.</div></div>
+     <div class="sr"><div class="sn">5</div><div class="st">Close the N.O. switch. Customers on healthy sections restore. Document.</div></div>
+     <div class="sr"><div class="sn">6</div><div class="st">Dispatch crew to repair the faulted section.</div></div>
+     <div class="sr"><div class="sn">7</div><div class="st">When repairs are complete and clearance released, reverse the switching to restore normal configuration.</div></div>
+    </div>`}
+  ],
+  quiz:[
+   {q:"A crew lead calls to say his crew is ready for clearance 3841. He says the work area is on the Tucker Feeder 4 section between Switch 4-2 and Switch 4-3. Before issuing the clearance, you verify that Switch 4-2 is open and blocked in SCADA. You also notice Switch 4-5 (further downstream) feeds back into the same section via a normally-open switch that is now closed from a previous switching operation. What do you do?",opts:["Issue the clearance — Switch 4-2 is open and that's sufficient","Do not issue the clearance until Switch 4-5 is also open and blocked. A closed N.O. switch between 4-3 and the section means power is feeding from the other direction — the section is not fully de-energized.","Issue the clearance with a warning to the crew to work carefully","Call the crew lead and tell him to verify voltage himself before starting","Issue the clearance but note the exception in the log"],a:1,ex:"A clearance is only valid when ALL sources feeding the work section are de-energized and blocked. If Switch 4-5 is closed (from a prior switching operation), it represents a live source feeding into the work area from the downstream side. Issuing a clearance in this condition could allow the crew to contact energized equipment. The PSC must de-energize and block Switch 4-5 before issuing the clearance."},
+   {q:"What is the purpose of a SCADA system block applied during a clearance?",opts:["It records the clearance number automatically","It prevents the blocked device from being operated remotely in the control system while a crew is working, adding a software layer of protection in addition to physical locks","It generates an automated customer notification","It locks the field switch mechanically via a remote actuator","It prevents other PSCs from viewing the system while a clearance is active"],a:1,ex:"A system block in SCADA is the PSC's equivalent of the physical padlock in the field. Even if another operator accidentally (or intentionally) clicks on a blocked device in the SCADA interface, the system will not allow it to be operated. This provides an essential additional layer of protection beyond field LOTO measures."},
+   {q:"During restoration switching, you've opened Switch 4-2 and Switch 4-3 to isolate a fault. You're about to close N.O. switch 4-NO-1 to restore customers from Hillside Feeder 2. Hillside Feeder 2 is currently at 78% of its rated capacity. The transferred load will add approximately 25% additional load. What is the correct action?",opts:["Close the N.O. switch immediately — restoration is the priority","Do not close the N.O. switch. Adding 25% load to a feeder already at 78% would push it to 103% — overloading it and potentially causing a second outage. Look for other switching options or partial load transfer.","Close the switch but limit it to 30 minutes","Request permission from the transmission operator before closing","The receiving feeder capacity is not the PSC's concern — only the dispatcher manages that"],a:1,ex:"Feeder capacity management during restoration switching is critical. Overloading the receiving feeder causes it to trip — creating a second outage and making the situation worse. At 78% capacity, a 25% additional load would produce 103% loading — beyond the safe limit. The PSC must find an alternative: a different N.O. switch, a partial transfer, or simply accept that switching is not a viable option for this fault and wait for crew repair."},
+   {q:"A field operator is about to execute Step 4 of a switching order: 'Open Switch Tucker 4-3.' What is the correct communication sequence?",opts:["The PSC says 'Open Tucker 4-3' and the operator opens it","The PSC reads the step to the operator. The operator reads it back verbatim. The PSC confirms it is correct. The operator then executes the step and confirms completion back to the PSC.","The operator executes the step independently and reports completion","No verbal communication is required for switching orders — the written order is sufficient","The supervisor must authorize each individual step before it is executed"],a:1,ex:"The mandatory read-back sequence: PSC reads the step → operator reads it back word-for-word → PSC confirms correct → operator executes → operator reports completion. This sequence catches miscommunication errors before a wrong switch is operated. Skipping any step — especially the read-back — creates conditions for a dangerous switching error. This procedure has no exceptions."},
+   {q:"A crew lead calls and releases clearance 3841. Before restoring Switch 4-2, which of the following verification steps is NOT required?",opts:["Confirm the clearance was released by the same crew lead who took it","Confirm all LOTO locks and tags are removed from Switch 4-2","Confirm no other clearances exist in the section that would be restored","Confirm the weather at the work location is acceptable for energizing the line","Remove the system block from Switch 4-2 in SCADA"],a:3,ex:"The three mandatory verifications before restoration are: (1) formal clearance release from the original crew lead, (2) all LOTO devices removed, (3) no overlapping clearances. Removing the system block is also required. Weather conditions at the work location are not a standard pre-restoration verification step for PSC clearance management — that's a crew field safety consideration. All other listed options ARE required."}
+  ]
+ },
+ {
+  id:'scada', title:'SCADA & OMS Operations', icon:'ti-device-desktop-analytics', ic:'ip', lessons:[
+   {title:'SCADA — real-time system monitoring',html:`
+    <p>SCADA (Supervisory Control and Data Acquisition) is the real-time window into your distribution system. It allows you to see the state of the network and operate remotely-controlled equipment from your workstation — 24 hours a day, across your entire district.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">What your SCADA display shows:</div>
+     <div style="margin-bottom:6px">• Real-time status of every SCADA-controllable switch and breaker (open/closed/unknown)</div>
+     <div style="margin-bottom:6px">• Current voltage and current (load) readings on feeders and transformers</div>
+     <div style="margin-bottom:6px">• Fault indicator status — which sections saw fault current</div>
+     <div style="margin-bottom:6px">• Substation equipment status (transformer energized, bank in/out)</div>
+     <div style="margin-bottom:6px">• Recloser position and reclose count</div>
+     <div style="margin-bottom:6px">• Active system blocks and clearances</div>
+     <div>• Alarm history and active alarm list</div>
+    </div>
+    <div class="warn"><strong>SCADA is not the system — it is a model of the system.</strong> Data can be stale (communication failures between field devices and SCADA). Equipment can be mislabeled. Device statuses can be incorrect. Always cross-reference SCADA with field crew observations and OMS data. When they conflict, investigate before acting.</div>
+    <div class="tip">Not all field equipment is SCADA-controllable. Many switches are manual — they require a crew to physically operate them. Your SCADA display distinguishes between remote-controllable and manual devices. Always verify whether a device can be operated remotely before including remote operation in your switching plan.</div>`},
+   {title:'Reading fault indicators and alarms',html:`
+    <p>Fault indicators are sensors placed throughout the distribution system that detect when fault current (abnormally high current from a short circuit) has passed through them. Reading them correctly allows you to pinpoint the fault location without dispatching a crew to patrol every section.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Fault indicator logic:</div>
+     <div style="margin-bottom:10px"><span class="vt">TRIPPED (flagged)</span> — Fault current passed through this indicator. The fault is <strong>downstream</strong> of this point (further from the substation).</div>
+     <div style="margin-bottom:10px"><span class="vt">CLEAR (normal)</span> — No fault current detected. The fault is <strong>upstream</strong> of this point (between the substation and this indicator).</div>
+     <div><span class="vt">The fault location: between the last TRIPPED indicator and the first CLEAR indicator (or the end of the feeder).</span></div>
+    </div>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Example:</div>
+     <div>Substation → FI-1 TRIPPED → FI-2 TRIPPED → FI-3 CLEAR → FI-4 CLEAR → end of feeder</div>
+     <div style="margin-top:6px;color:#1B4F8A;font-weight:600">Fault is located between FI-2 and FI-3. Open the switch at FI-2 to isolate. Examine the section between FI-2 and FI-3 for the fault.</div>
+    </div>
+    <div class="warn">Fault indicators can fail, stick, or not reset. Always cross-reference with: (1) OMS customer call patterns, (2) field crew visual reports, (3) SCADA alarm sequence. An indicator showing TRIPPED when all nearby customers have power is probably a malfunctioning indicator, not a fault.</div>`},
+   {title:'OMS — outage lifecycle management',html:`
+    <p>The Outage Management System (OMS) is the software that manages the complete outage lifecycle — from the first customer call to final restoration confirmation. It integrates customer data, network topology, and crew management into a single view.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Core OMS functions:</div>
+     <div style="margin-bottom:8px"><span class="vt">Call aggregation and incident creation</span> — Customer calls (IVR and agent) are automatically grouped into outage incidents based on the network model. OMS predicts the most likely cause location.</div>
+     <div style="margin-bottom:8px"><span class="vt">Critical account flagging</span> — OMS automatically identifies if any critical account (hospital, nursing home, medical baseline customer) is within the predicted outage boundary and alerts the PSC.</div>
+     <div style="margin-bottom:8px"><span class="vt">ETR management</span> — PSC sets ETR in OMS. This feeds Georgia Power's automated notification system (outbound calls, texts, app notifications, website). ETR accuracy directly affects customer satisfaction metrics.</div>
+     <div style="margin-bottom:8px"><span class="vt">Crew assignment tracking</span> — Crews are assigned to OMS incidents. Status updates (en route, on-site, complete) are tracked. PSC can see all crew locations and assignments at a glance.</div>
+     <div><span class="vt">Restoration confirmation</span> — When power is restored (via switching or repair), the PSC confirms restoration in OMS. The system verifies against incoming meter data and stops the outage clock for affected customers.</div>
+    </div>`},
+   {title:'Shift log and documentation standards',html:`
+    <p>Documentation in distribution operations is a legal and safety requirement. Your shift log is a real-time record of every significant action, decision, and communication during your shift. It is reviewed after safety incidents, used in regulatory proceedings, and referenced during shift handoffs.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Documentation requirements:</div>
+     <div style="margin-bottom:6px">• Every switching operation: switching order number, equipment ID, time, operator name</div>
+     <div style="margin-bottom:6px">• Every clearance: clearance number, crew lead name, section covered, time issued, time released</div>
+     <div style="margin-bottom:6px">• Every outage incident: fault type, customer count, critical accounts, crew assigned, ETR, restoration time</div>
+     <div style="margin-bottom:6px">• Every critical account notification: facility name, contact attempted, contact result, time</div>
+     <div style="margin-bottom:6px">• All supervisor notifications and briefings</div>
+     <div>• Shift handoff notes: open switching orders, active clearances, crew locations, pending actions</div>
+    </div>
+    <div class="danger"><strong>Shift handoff is a life-safety procedure.</strong> Your relief must know every open clearance — because someone's life depends on that clearance being honored. A clearance not communicated in handoff could result in a crew being energized by the incoming PSC. The handoff log is not optional documentation — it is a safety obligation.</div>
+    <div class="tip">Log entries should be concise and factual: "1423 — Issued clearance 3841 to crew lead J. Smith. Section: Tucker 4, Switch 4-2 to Switch 4-3. System blocks applied." No opinions, no guesses. Facts, times, names, and IDs.</div>`}
+  ],
+  quiz:[
+   {q:"SCADA shows the following fault indicator statuses on Feeder 7 after a circuit breaker trip: FI-7-1 TRIPPED, FI-7-2 TRIPPED, FI-7-3 CLEAR, FI-7-4 CLEAR. Where is the fault most likely located?",opts:["Between the substation and FI-7-1","Between FI-7-1 and FI-7-2","Between FI-7-2 and FI-7-3","Between FI-7-3 and FI-7-4","Beyond FI-7-4 at the end of the feeder"],a:2,ex:"Fault indicators work directionally from substation outward. FI-7-1 TRIPPED = fault current passed here. FI-7-2 TRIPPED = fault current passed here. FI-7-3 CLEAR = fault current did NOT reach here. The fault is located between FI-7-2 (last tripped) and FI-7-3 (first clear). Open the switch at FI-7-2 to isolate, then examine the section between FI-7-2 and FI-7-3."},
+   {q:"SCADA shows a switch status as 'OPEN,' but a field crew reports the switch appears physically closed. What is the correct response?",opts:["Trust SCADA — the field crew may be looking at the wrong switch","Trust the field crew — SCADA is always wrong","Treat the discrepancy seriously. Pause any planned operation involving that switch, investigate the cause of the discrepancy (communication failure? wrong switch?), and do not proceed until the actual field status is confirmed.","Operate the switch remotely to test which reading is correct","Report the SCADA malfunction to IT and continue with the switching plan"],a:2,ex:"SCADA represents a model of the system — it can be wrong due to communication failures, device malfunctions, or incorrect labeling. A field crew's direct physical observation is ground truth. When SCADA and field observations conflict, STOP. Investigate the discrepancy. Operating a switch based on incorrect SCADA data in a clearance situation could energize a section with a crew on it."},
+   {q:"You are setting an ETR in OMS for an underground cable fault. The cable crew reports they have located the fault and excavation is beginning. What ETR is most appropriate?",opts:["30 minutes — now that the fault is located, repair is quick","1–2 hours — same as an overhead line repair","4–6 hours from now — excavation plus splicing or cable replacement will take considerable time. Update the ETR as the crew provides progress reports.","No ETR — underground faults are unpredictable","72 hours — all underground faults take at least 3 days"],a:2,ex:"Even after a fault is located, underground cable repair involves significant additional time: excavating to the cable (30–120 min), exposing and assessing the damage (30–60 min), splicing or replacing the cable section (1–3 hours), and backfilling. A 4–6 hour ETR from the point of confirmed fault location is realistic. Update it if the crew encounters complications (multiple fault points, difficult access, etc.)."},
+   {q:"What information is most critical to communicate during shift handoff?",opts:["The number of customer complaints received during your shift","A summary of how efficiently you handled outages","All open clearances (crew lead names, section covered), all active non-normal switching configurations (switching orders that have been partially executed), active outage incidents with current status and ETRs, and any critical accounts still affected","Weather observations and your prediction for the next shift","Your personal assessment of crew performance"],a:2,ex:"Shift handoff is primarily a safety-critical information transfer. Your relief needs to know: (1) every open clearance — someone's life depends on it being honored, (2) every non-normal system configuration — your relief must know the system isn't in its normal state before they start operating switches, (3) active outages with crew assignments and ETRs. Missing any of these in handoff creates safety exposure and operational gaps."},
+   {q:"The OMS critical account alert fires for a hospital during a feeder outage. The hospital is 1 of 2,200 customers out. What is the required action regarding the hospital specifically?",opts:["The hospital is 1 of 2,200 customers — treat all customers equally","Immediately flag in OMS, notify your supervisor, prioritize restoration of the hospital's section (switching or crew dispatch ahead of general customers), and attempt direct contact with the facility if required by the outage duration threshold","Only contact the hospital if they call you first","Hospitals always have backup generators — no special action needed","Notify the hospital only after power is restored to the majority of other customers"],a:1,ex:"Critical account protocols override normal triage by customer count. A hospital among 2,200 outaged customers requires immediate OMS flagging, supervisor notification, and priority restoration consideration — regardless of how many other customers are affected. You cannot assume the hospital's generator is operational or sufficient. Direct contact may be required per Georgia Power's critical account procedures."}
+  ]
+ },
+ {
+  id:'role', title:'PSC Role & Soft Skills', icon:'ti-headset', ic:'it', lessons:[
+   {title:'What a PSC does — the full picture',html:`
+    <p>The Power Service Coordinator is the operational nerve center of distribution — the person who holds the complete picture of system state, crew location, and customer impact simultaneously. This role demands both technical precision and real-time decision-making under pressure.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">A PSC's responsibilities during every shift:</div>
+     <div style="margin-bottom:6px">• Monitor SCADA continuously for alarms, device operations, and system anomalies</div>
+     <div style="margin-bottom:6px">• Monitor OMS for incoming outage incidents, ETR status, and crew assignments</div>
+     <div style="margin-bottom:6px">• Issue, track, and close switching orders for all planned and emergency switching</div>
+     <div style="margin-bottom:6px">• Issue, track, and release clearances for all crew work on de-energized equipment</div>
+     <div style="margin-bottom:6px">• Coordinate crew dispatch with the trouble dispatcher</div>
+     <div style="margin-bottom:6px">• Make and communicate ETR decisions to customer service teams</div>
+     <div style="margin-bottom:6px">• Notify and document critical account outages and contacts</div>
+     <div style="margin-bottom:6px">• Brief supervisor regularly — especially during major events</div>
+     <div>• Complete a thorough, documented shift handoff to your relief</div>
+    </div>
+    <div class="tip"><strong>Rotating shifts:</strong> PSCs typically work 8 or 12-hour rotating shifts — days, evenings, and nights, including weekends and holidays. Storm events can require mandatory extended shifts. The grid runs 24/7; your role runs with it.</div>`},
+   {title:'Communication standards and radio discipline',html:`
+    <p>Clear, precise communication is a safety skill in utility operations. Ambiguity in a switching instruction can cause a fatal switching error. Miscommunication about a clearance limit can result in a crew contacting energized equipment.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">PSC communication standards:</div>
+     <div style="margin-bottom:8px"><span class="vt">Use full equipment identifiers.</span> Never say "that switch" or "the one over there." Always: "Switch Tucker 4-3 on Tucker Feeder 4." Every device has a name — use it.</div>
+     <div style="margin-bottom:8px"><span class="vt">Read-back on all switching steps.</span> PSC reads, operator repeats back, PSC confirms, operator executes. No exceptions.</div>
+     <div style="margin-bottom:8px"><span class="vt">Confirm, don't assume.</span> After any equipment operation: "Confirm Switch 4-3 is now open?" Get verbal confirmation before proceeding to the next step.</div>
+     <div style="margin-bottom:8px"><span class="vt">Repeat critical numbers.</span> Clearance numbers, switching order numbers, customer counts — repeat them to prevent transcription errors.</div>
+     <div><span class="vt">Radio brevity during storms.</span> Radio channels clog during major events. Keep messages short and factual. Avoid conversation — save channel capacity for safety-critical communications.</div>
+    </div>
+    <div class="warn"><strong>Never issue switching instructions or clearances verbally without confirmation from the other party.</strong> If radio quality is poor, you must re-establish communication before proceeding. A switching instruction that wasn't clearly received must be repeated — not assumed.</div>`},
+   {title:'Working with field crews',html:`
+    <p>The PSC-crew relationship is a safety partnership. You control the system state; they control what happens in the field. Both roles are essential and neither functions safely without the other.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">The partnership defined:</div>
+     <div style="margin-bottom:8px"><span class="vt">PSC responsibilities:</span> Accurate switching orders. Verified clearances with correct limits. Real-time system visibility. Proactive communication of system changes. Honoring clearances until formally released.</div>
+     <div><span class="vt">Crew responsibilities:</span> Execute switching steps per order. Apply LOTO per procedure. Work within clearance limits. Report field conditions accurately. Release clearances before departing work location.</div>
+    </div>
+    <div class="gb"><strong>When a crew lead says something doesn't look right — stop.</strong> Experienced linemen have ground truth that SCADA cannot provide. A veteran crew lead who says "this switch doesn't match the map" or "something looks wrong here" is exercising professional safety judgment. Your answer is always: "Take your time. Don't touch anything. Let's verify together." Never pressure a crew to proceed when they've expressed uncertainty.</div>
+    <div class="tip">Build trust proactively. When you give a crew accurate information, honor their clearances, and listen to their field observations, they communicate better with you. Better crew-PSC communication means faster outage assessment, faster restoration, and fewer safety incidents.</div>`},
+   {title:'Storm response and major event operations',html:`
+    <p>Storm response is where PSC skills are tested to their limit. The same processes apply — but at 10× the volume, pace, and pressure. Staying systematic when everything is moving fast is the mark of an experienced PSC.</p>
+    <div class="ib2"><div style="font-weight:600;margin-bottom:8px">Storm response priorities — in order:</div>
+     <div class="sr"><div class="sn">1</div><div class="st"><strong>Crew safety first.</strong> Do not send crews to work on downed lines until conditions are safe. An energized downed wire in a flooded intersection kills. Restoration can wait; a crew's life cannot.</div></div>
+     <div class="sr"><div class="sn">2</div><div class="st"><strong>Public safety hazards.</strong> Downed energized wires on public roadways require immediate 911 notification and traffic control — even before a crew can respond.</div></div>
+     <div class="sr"><div class="sn">3</div><div class="st"><strong>Critical account restoration.</strong> Hospitals, nursing homes, water plants — priority restoration switching or crew dispatch.</div></div>
+     <div class="sr"><div class="sn">4</div><div class="st"><strong>Maximum customers via switching.</strong> Close N.O. switches to restore the most customers without waiting for repairs.</div></div>
+     <div class="sr"><div class="sn">5</div><div class="st"><strong>Largest sustained outages.</strong> Allocate remaining crews to largest repair jobs.</div></div>
+    </div>
+    <div class="tip"><strong>Mutual aid:</strong> During major events, Georgia Power receives crews from other utilities through mutual aid agreements. As a PSC, you integrate them into your operations — brief them on system layout, assign geographic areas, and manage their clearances exactly like your own crews. Document everything.</div>`}
+  ],
+  quiz:[
+   {q:"During a major storm, a crew lead radios you: 'I'm at the switch location but the identification tag is missing. I want to verify which switch this is before I operate it.' You have 15 other things happening simultaneously. What do you do?",opts:["Tell the crew lead to operate it anyway — you're confident it's the right switch based on SCADA","Tell the crew lead to flip a coin between the two switches in that area","Stop everything related to that crew's job. Work with the crew lead to positively identify the switch by other means (GPS coordinates, visual landmarks, adjacent equipment IDs) before any operation is performed. Other priorities do not override crew safety.","Tell the crew lead to come back to the office and look at the map","Reassign the job to another crew — this crew is being too cautious"],a:2,ex:"Crew safety is never a secondary priority. A crew lead operating the wrong switch can create a second outage, energize a section with another crew on it, or cause equipment damage. No amount of workload pressure justifies proceeding when positive equipment identification cannot be made. Stop the job. Verify the identity. Then proceed."},
+   {q:"You have three simultaneous outage incidents during a storm. Incident A: 1,800 customers — N.O. switch available to restore 1,200 of them. Incident B: Downed energized wire across a busy intersection. Incident C: 40 customers — blown fuse, crew 10 minutes away. What is your correct prioritization?",opts:["Start with Incident C — fastest fix, crew already close","Start with Incident A — most customers affected","Execute switching for Incident A immediately (restores 1,200 with no crew needed). Call 911 for Incident B simultaneously (public safety, no crew required). Dispatch available crew to Incident B downed wire. Incident C fuse crew continues as planned.","Address incidents in the order they were reported","Wait for all incoming information before doing anything"],a:2,ex:"This is the optimal storm triage. Incident A switching requires no crew and restores 1,200 customers in minutes — do it immediately. Incident B is a public safety emergency requiring 911 notification now, regardless of crew availability. Incident C already has a crew en route — no additional action needed. Doing A and B in parallel while C self-manages is the highest-value response sequence."},
+   {q:"A crew lead on your shift completes his work and releases clearance 4102 at 1847. At 1850, your supervisor asks: 'Is clearance 4102 officially released and documented?' What is required for your answer to be 'yes'?",opts:["The crew lead verbally told you the clearance is released","The crew lead verbally released it, you confirmed the release in SCADA (system block removed), all LOTO devices are confirmed removed, the release is logged in OMS with the timestamp 1847, and you have verified no other clearances overlap the restored section","The crew has left the work site","You have restored the switch in SCADA","The OMS automatically closed the clearance when the crew marked their job complete"],a:1,ex:"Clearance release is a multi-step confirmation process: (1) verbal release from the crew lead, (2) system block removed in SCADA, (3) LOTO devices confirmed removed, (4) logged in OMS with accurate timestamp, (5) overlapping clearances verified clear. All steps must be completed and documented before the clearance is officially 'released.' A verbal release alone is not sufficient."},
+   {q:"What is the PSC's correct response when a veteran crew lead says 'Something about this transformer doesn't look right — I'm not sure this is the right unit. I want to look at the work order map before I proceed'?",opts:["Tell the crew lead that SCADA shows it's the correct transformer — proceed","Pressure the crew lead to continue — restoration metrics are being watched","Fully support the crew lead's caution. Tell him to take whatever time is needed to positively identify the equipment before proceeding. Log the delay and reason. Crew safety and correct equipment identification always take priority over speed.","Reassign the job to a different, more experienced crew","Tell the crew lead his concern is noted but the switching order is correct, so proceed"],a:2,ex:"A crew lead who questions equipment identity before operating is exercising exactly the kind of safety behavior utilities should encourage. Incorrectly identified equipment — a transformer, switch, or fuse — can result in working on the wrong unit, causing injury, equipment damage, or a new outage. Support the crew's verification process completely and log it. Speed is never a reason to skip equipment verification."},
+   {q:"Which statement best describes the PSC's documentation obligation for a clearance?",opts:["Documentation is only required if an incident occurs during the job","The crew lead documents the clearance — the PSC only keeps mental notes","The PSC must document: clearance number, equipment section covered, crew lead name, time issued, time released, system blocks applied and removed, and any overlapping clearances. All entries must be logged in OMS and the shift log with accurate timestamps.","Documentation is completed by the trouble dispatcher, not the PSC","Only the final restoration needs to be documented — intermediate steps are optional"],a:2,ex:"Clearance documentation is a complete lifecycle record: issuance through release. The PSC documents every element — the clearance number, who holds it, what section it covers, when it was issued, and when it was released. This documentation is the safety record that proves the clearance was managed correctly. In a safety investigation, incomplete or missing clearance documentation is a serious liability for the PSC and the utility."}
+  ]
+ }
+];
+
+// ═══════════════════════════════════════════════════════════════
+// SIMULATION TEST — EEI-STYLE SCENARIO QUESTIONS
+// ═══════════════════════════════════════════════════════════════
+const SIM_QUESTIONS = [
+ {
+  sec:'Outage Response',
+  passage:"A Power Service Coordinator receives a SCADA alarm at 2:14 AM: Tucker Feeder 4 circuit breaker has tripped. OMS immediately begins receiving customer calls. Within 3 minutes, 847 customers show as out. SCADA fault indicator data: Switch 4-1 TRIPPED, Switch 4-2 TRIPPED, Switch 4-3 CLEAR, Switch 4-4 CLEAR. There is a normally-open switch (4-NO-1) between Switch 4-3 and Hillside Feeder 2. Hillside Feeder 2 is currently at 55% of its rated capacity. No critical accounts are flagged in the outage area.",
+  q:"Based on this information, what is the PSC's most effective immediate action?",
+  opts:["Attempt to reclose Tucker Feeder 4 circuit breaker immediately without any further assessment","Open Switch 4-2 to isolate the likely fault section, verify Hillside Feeder 2 load headroom (confirmed at 55%), close 4-NO-1 to restore customers on sections 3 and 4 from Hillside, and dispatch a crew to the section between 4-2 and 4-3","Dispatch a crew to patrol the entire feeder before taking any switching action","Call all 847 customers to notify them before taking any restoration action","Wait until daylight to attempt restoration switching"],
+  a:1,
+  ex:"The fault indicators clearly locate the fault between Switch 4-2 and Switch 4-3. Opening 4-2 isolates the faulted section. With Hillside Feeder 2 at 55% capacity, there is ample headroom to pick up the transferred load. Closing 4-NO-1 restores customers on sections 3 and 4 immediately — likely 400+ customers restored before a crew even arrives. Crew dispatches to the confirmed fault location rather than patrolling the entire feeder. This is optimal outage response."
+ },
+ {
+  sec:'Clearance Safety',
+  passage:"A PSC has issued clearance 2291 to crew lead D. Brown for work on the section between Switch 7-3 and Switch 7-4 on Peachtree Feeder 7. Switch 7-3 is open and blocked in SCADA. Switch 7-4 is open and blocked in SCADA. At 1432, a different crew lead, T. Jones, calls and reports his crew has finished work on an adjacent section and asks if he can close Switch 7-5 — which is on the downstream side of the 7-4 work area — to restore his section.",
+  q:"What is the PSC's correct response to T. Jones's request?",
+  opts:["Allow T. Jones to close Switch 7-5 immediately — his section is separate from the 7-3 to 7-4 work area","Deny the request. Closing Switch 7-5 could feed power back into the section currently covered by clearance 2291. No switching that could affect an active clearance section may be performed without coordination with the clearance holder (D. Brown) and only after confirming the section boundary.","Allow T. Jones to close Switch 7-5 but tell him to work quickly","Tell T. Jones to make the decision himself — his crew is experienced","Close Switch 7-5 remotely without informing either crew lead"],
+  a:1,
+  ex:"An active clearance section cannot be affected by any switching operation without the clearance holder's knowledge and consent. Switch 7-5 on the downstream side of the work area could feed power back into the cleared section if closed. D. Brown's crew could be working on what they believe is a de-energized section while T. Jones inadvertently backfeeds them. The PSC must deny T. Jones's request until clearance 2291 is released or its limits are formally modified with D. Brown's agreement."
+ },
+ {
+  sec:'Critical Accounts',
+  passage:"During a weekday afternoon, Feeder 12 trips offline. OMS shows 520 customers affected. The PSC reviews the critical account list for Feeder 12 and identifies two flagged accounts: a dialysis center with 24 patients currently in treatment, and a traffic signal control center managing 15 intersections. The PSC has one crew available immediately and a second crew 45 minutes away. There is no N.O. switch available on Feeder 12.",
+  q:"How should the PSC prioritize the response?",
+  opts:["Dispatch the immediate crew to the fault location to begin repairs — restoration for all 520 customers is the best outcome","Dispatch the immediate crew to the dialysis center to assist with generator connection","Flag both critical accounts in OMS, notify supervisor immediately, dispatch the immediate crew directly to the fault location (fastest path to restoring both critical accounts and all 520 customers), attempt direct contact with both facilities to confirm generator status and patient/operational safety, document all actions","Contact the dialysis center only — traffic signals are not a safety issue","Wait for the second crew before dispatching — send both crews at once for maximum efficiency"],
+  a:2,
+  ex:"Both critical accounts require immediate action: OMS flagging, supervisor notification, and direct contact. The fastest path to restoring them both — and all 520 customers — is repairing the fault. Sending the immediate crew to the fault is correct. Dispatching them to the dialysis center instead would delay restoration for everyone while providing limited direct benefit (the crew cannot restore power — only the fault repair can do that). Contacting both facilities confirms their current status and whether they need additional support while restoration proceeds."
+ },
+ {
+  sec:'Switching Safety',
+  passage:"A PSC is directing a field operator through a switching order. Step 5 reads: 'Open Switch Northside 3-7 on Northside Feeder 3.' The PSC reads the step. The operator replies: 'Open Switch Northside 3-7 on Northside Feeder 3 — confirm.' The PSC confirms. The operator executes and reports: 'Switch Northside 3-7 is open.' SCADA shows Switch Northside 3-7 status changes to OPEN. The PSC proceeds to Step 6.",
+  q:"Which statement BEST describes whether the PSC followed correct procedure for Step 5?",
+  opts:["The procedure was incorrect — the PSC should have confirmed SCADA status before telling the operator to execute","The procedure was correct — the PSC read the step, the operator read it back, the PSC confirmed, the operator executed, the operator confirmed completion, and SCADA status confirmed the operation. All required steps were followed.","The procedure was incorrect — the supervisor should have authorized Step 5 individually","The procedure was correct except the PSC should have paused 60 seconds between confirmation and execution","The procedure was incorrect — switching orders cannot be executed at night"],
+  a:1,
+  ex:"This scenario demonstrates the correct switching communication procedure: PSC reads step → operator reads back verbatim → PSC confirms → operator executes → operator reports completion → SCADA status change provides additional confirmation. Every required element of the read-back procedure was followed. The combination of verbal confirmation and SCADA status change gives the PSC high confidence the correct switch was operated correctly."
+ },
+ {
+  sec:'ETR Communication',
+  passage:"At 9:00 AM, a PSC confirms an underground cable fault on a residential feeder serving 280 customers. The cable crew arrives at 10:00 AM and begins fault locating procedures. At 10:45 AM, the crew reports the fault has been located and excavation is beginning. The fault is a clean cable break requiring a splice. No complications are anticipated.",
+  q:"What is the most appropriate ETR to set in OMS at 10:45 AM?",
+  opts:["11:15 AM — 30 minutes for the splice","11:30 AM — 45 minutes since excavation has begun","2:00 PM to 4:00 PM — excavation (1–2 hours) + exposure and preparation (30–60 min) + splicing (1–2 hours) = realistic 3–5 hours from fault location confirmation","Tomorrow morning — underground faults always take 24+ hours","The ETR cannot be set until the splice is completed"],
+  a:2,
+  ex:"Even with a clean break and no complications, underground cable repair after excavation begins involves: completing excavation and exposing the cable (30–90 min from excavation start), preparing the cable ends (30–60 min), and completing the splice (60–120 min). Total: 2–4+ hours from 10:45 AM, making 2:00–4:00 PM a realistic ETR. Setting 11:15 AM or 11:30 AM ETRs would result in a missed ETR and loss of customer trust. Be realistic."
+ },
+ {
+  sec:'Backfeed Safety',
+  passage:"A PSC issues a switching order to de-energize a section of Riverside Feeder 6 for pole replacement work. Switch 6-3 is opened and blocked in SCADA. The crew applies their LOTO locks. The crew's voltage meter reads zero at the work location. The crew lead calls and asks for clearance 4419. Before confirming the clearance, the PSC pulls up the customer list for the section between Switch 6-3 and Switch 6-4.",
+  q:"The PSC finds two accounts flagged as residential solar customers in this section. It is 11:00 AM on a sunny day. What is the correct next action?",
+  opts:["Issue the clearance immediately — the voltage meter read zero, confirming the section is de-energized","Do not issue the clearance. Solar customers in the section on a sunny day represent a potential backfeed risk. The PSC must contact those customers to confirm their grid-tie disconnect switches have operated, or have the crew verify zero voltage at the solar customer interconnection points, before issuing clearance 4419.","Issue the clearance but advise the crew to work carefully around the solar customer's connection point","Solar panels only produce DC, so they cannot affect the AC distribution system — issue the clearance","The PSC does not need to check for solar customers — that is the crew lead's responsibility"],
+  a:1,
+  ex:"This is the backfeed safety scenario. Grid-tied solar inverters can produce AC power and backfeed onto a section that has been opened from the substation side. On a sunny day at 11 AM, the risk is at its peak. A zero voltage meter reading at one point in the section does not guarantee zero voltage at the solar customer's connection point. The PSC must not issue the clearance until the backfeed risk is addressed — either by direct contact with the solar customers to confirm their disconnect has operated, or by crew verification at the interconnection points."
+ },
+ {
+  sec:'Restoration Switching',
+  passage:"Cedar Feeder 2 trips offline. SCADA shows: Switch 2-1 TRIPPED, Switch 2-2 TRIPPED, Switch 2-3 CLEAR. 1,100 customers are affected. Switch 2-2 and Switch 2-3 are sectionalizing switches. There is a normally-open switch (2-NO-1) between section 3 of Cedar Feeder 2 and Oakdale Feeder 1. Oakdale Feeder 1 is at 70% capacity. The estimated load to be transferred to Oakdale Feeder 1 if 2-NO-1 is closed is 20% of Oakdale's rating.",
+  q:"What is the correct restoration switching sequence?",
+  opts:["Close 2-NO-1 immediately to restore all customers","Open Switch 2-2 to isolate the faulted section (between 2-2 and 2-3). Verify Oakdale Feeder 1 capacity (70% + 20% = 90% — within acceptable limits). Close 2-NO-1 to restore customers on section 3. Dispatch crew to fault between 2-2 and 2-3. Customers on sections 1 and 2 remain out pending repair.","Open Switch 2-3 instead of 2-2 to isolate the fault","Attempt to reclose Cedar Feeder 2 breaker immediately","Wait for the crew to confirm the fault location before any switching"],
+  a:1,
+  ex:"The fault indicators show the fault is between Switch 2-2 (TRIPPED) and Switch 2-3 (CLEAR). Opening Switch 2-2 correctly isolates the faulted section. Oakdale Feeder 1 at 70% + 20% = 90% — within acceptable loading limits. Closing 2-NO-1 restores section 3 customers from Oakdale Feeder 1. Customers on sections 1 and 2 (upstream of the fault) remain out pending repair — there is no shown N.O. switch option for them. The crew goes directly to the confirmed fault location."
+ },
+ {
+  sec:'Outage Triage',
+  passage:"A severe thunderstorm produces the following simultaneous outage incidents in a PSC's district. Available resources: 3 crews, 1 cable crew. Incident 1: Feeder 5 trip — 2,400 customers, N.O. switch available to restore 1,600. Incident 2: Downed energized wire in a hospital parking lot (hospital is on a different feeder and has power). Incident 3: 60 customers out — transformer failure, no critical accounts. Incident 4: Underground cable fault, 25 customers, 8-hour ETR anticipated.",
+  q:"What is the optimal resource allocation and action sequence?",
+  opts:["Send all 3 crews to Incident 1 — most customers","Execute Incident 1 switching (no crew needed, restores 1,600 customers). Call 911 for Incident 2 (public safety, police block hospital lot until crew arrives). Assign Crew 1 to Incident 2 downed wire (safety priority). Assign Crew 2 to Incident 3 transformer (3 crews available, second priority). Cable crew to Incident 4. Update Incident 4 ETR to 8 hours.","Assign all crews to Incident 2 since it involves a hospital","Prioritize Incident 4 since underground faults are most complex","Address incidents in numerical order"],
+  a:1,
+  ex:"Optimal storm triage: Incident 1 switching requires no crew — execute immediately (1,600 customers restored). Incident 2 is a public safety emergency (energized wire, active parking lot) — 911 immediately plus Crew 1. Incident 3 is a significant customer impact with a straightforward fix — Crew 2. Cable crew to Incident 4 (specialized equipment required). The N.O. switching for Incident 1 happens in parallel with everything else, maximizing total customers restored per unit of time."
+ },
+ {
+  sec:'SCADA Operations',
+  passage:"A PSC is preparing to execute restoration switching after an outage. SCADA shows Switch Maple 5-2 as CLOSED — the position needed before closing the N.O. switch to complete restoration. Before performing the next step, the field crew leader on-site at Switch Maple 5-2 radios: 'I'm standing right here — this switch is physically OPEN. It does not look like it's been operated.'",
+  q:"What is the correct action?",
+  opts:["Trust SCADA — it updates in real time and is more reliable than visual observation","Immediately halt the switching operation. A conflict between SCADA status and field observation means the SCADA data is incorrect or stale. Do not proceed with any further switching until the actual status of Switch Maple 5-2 is positively confirmed by the field crew.","Ask the crew lead to operate the switch and see what happens","Call the SCADA technician to fix the display before proceeding","Proceed to the next step — the Switch Maple 5-2 discrepancy can be investigated later"],
+  a:1,
+  ex:"When SCADA and field observation conflict, field observation is ground truth. SCADA data can be stale due to communication failures, or incorrect due to mislabeled devices or prior unreported operations. Proceeding with a switching operation based on incorrect SCADA data — especially in a restoration sequence — can result in closing a switch when the system is not in the expected configuration, potentially causing a fault, equipment damage, or injury. Stop. Confirm actual field status. Then proceed."
+ },
+ {
+  sec:'Shift Handoff',
+  passage:"PSC A is ending her shift at 6:00 AM. She has the following open items: (1) Clearance 5001 held by crew lead M. Davis on Feeder 9 — work still in progress. (2) Feeder 3 is in a non-normal switching configuration — Switch 3-4 is open and Switch 3-NO-2 is closed from a restoration operation performed at 3:15 AM. (3) One active outage incident (Feeder 7, 45 customers, ETR 8:00 AM, crew on site). PSC B is arriving for relief.",
+  q:"Which handoff action is MOST critical from a life-safety perspective?",
+  opts:["Ensuring PSC B knows the ETR for the Feeder 7 outage","Ensuring PSC B is aware of and formally acknowledges clearance 5001 — including who holds it, exactly which section it covers, and that no switching affecting that section may be performed until M. Davis formally releases it","Briefing PSC B on the weather forecast for the day shift","Telling PSC B about the non-normal switching configuration on Feeder 3","Providing PSC B with a summary of customer complaints received overnight"],
+  a:1,
+  ex:"The clearance is the most life-safety-critical element of any shift handoff. Clearance 5001 means M. Davis's crew is actively working on de-energized equipment on Feeder 9. If PSC B is not aware of this clearance and accidentally operates a switch affecting that section — even for what seems like an unrelated reason — the crew could be energized. PSC B must formally acknowledge the clearance: who holds it, the exact section covered, and the absolute prohibition on any switching that could affect that section until M. Davis releases it."
+ },
+ {
+  sec:'Load Management',
+  passage:"A PSC is performing restoration switching following a feeder outage. The plan is to close N.O. switch 8-NO-1, transferring 900 customers from the outaged Birch Feeder 8 onto Elmwood Feeder 3. Before closing the switch, the PSC checks Elmwood Feeder 3's current loading: 82% of rated capacity. The estimated load of the 900 transferred customers is 22% of Elmwood Feeder 3's rated capacity.",
+  q:"What is the correct action?",
+  opts:["Close 8-NO-1 immediately — 900 customers need power restored","Do not close 8-NO-1. Adding 22% to a feeder at 82% would produce 104% loading — overloading Elmwood Feeder 3 and likely causing it to trip, creating a second major outage. Explore alternative options: a different N.O. switch, partial load transfer, or accepting that switching is not viable for this fault.","Close 8-NO-1 and immediately notify the transmission operator","Close 8-NO-1 but monitor closely and open it again if the feeder trips","Feeder loading is the dispatcher's concern, not the PSC's — proceed with the switching"],
+  a:1,
+  ex:"Loading arithmetic: 82% + 22% = 104% — above the safe operating limit. Closing 8-NO-1 in this condition would overload Elmwood Feeder 3 and likely cause it to trip, taking Elmwood's customers out in addition to the already-outaged Birch Feeder 8 customers. This would make the situation significantly worse. The PSC must either find a different switching path, consider partial transfer (if possible), or accept that restoration switching is not viable and wait for repairs. Load management is absolutely the PSC's responsibility."
+ },
+ {
+  sec:'Equipment Recognition',
+  passage:"A PSC receives a trouble call at 2:45 PM. The caller says: 'There's a flash and a loud pop from the pole right outside my house. My neighbor and I lost power. The pole looks fine but the gray cylinder thing on it is smoking.' Three additional calls come in from the same block within the next 5 minutes, all reporting the same event. OMS predicts a fault at a single overhead transformer serving that block.",
+  q:"What has most likely failed, and what action does the PSC take?",
+  opts:["The substation transformer has failed — activate major event protocol","The feeder circuit breaker has tripped — attempt remote reclose","A pole-top (overhead) distribution transformer has failed. Dispatch a crew with a replacement transformer and bucket truck. Expected restoration: 3–6 hours. Set ETR in OMS, notify the 4–5 affected customers, and log the incident.","An underground cable has failed — dispatch a cable locating crew","A service entrance fuse at one customer's home has blown — refer the customer to an electrician"],
+  a:2,
+  ex:"All indicators point to a pole-top transformer failure: flash and pop from the pole, smoking gray cylinder (the transformer), small cluster of 4–5 affected customers, OMS prediction confirming a single transformer fault. The correct response is crew dispatch with a replacement transformer. ETR of 3–6 hours accounts for crew travel, equipment procurement/transport, and installation time."
+ },
+ {
+  sec:'Communication',
+  passage:"A PSC is directing a field operator through Step 3 of a switching order: 'Open Switch Lakeview 6-4 on Lakeview Feeder 6.' The PSC reads the step. The operator replies: 'Open Switch Lakeview 6-4 — confirm.' The PSC notices the operator's read-back omitted 'on Lakeview Feeder 6.'",
+  q:"What is the correct action?",
+  opts:["Confirm the step as read back — the switch number is correct and that's what matters","Do not confirm. Tell the operator: 'Read-back incomplete. The full step is: Open Switch Lakeview 6-4 ON LAKEVIEW FEEDER 6. Please confirm the full step.' Require a complete, verbatim read-back before confirming.","Accept the partial read-back this once — it's a routine operation","Confirm the step and note the incomplete read-back in the log","Ask the operator why he omitted part of the read-back before proceeding"],
+  a:1,
+  ex:"Read-back must be verbatim — every word. The reason 'on Lakeview Feeder 6' is part of the step is because there may be a Switch 6-4 on multiple feeders in the area. An incomplete read-back that omits the feeder identification doesn't confirm the operator intends to operate the correct switch on the correct feeder. Require a complete, verbatim read-back before confirming any step. This is the entire point of the read-back procedure."
+ },
+ {
+  sec:'Planned Outage',
+  passage:"A PSC receives a planned outage work order for tomorrow: overhead line reconductoring on Maple Street, requiring de-energization of a 400-foot section of Birch Feeder 4 from Switch 4-7 to Switch 4-8. 45 customers will be de-energized. The planned outage window is 8:00 AM to 3:00 PM. Two of the 45 customers are flagged as medical baseline (home medical equipment).",
+  q:"What additional actions must the PSC take BEFORE the planned outage begins tomorrow that would NOT be required for a standard unplanned outage?",
+  opts:["No additional actions — planned outages follow the same protocol as unplanned outages","For planned outages: verify customer advance notification was sent (24–72 hours prior). For the two medical baseline customers specifically: attempt direct contact to confirm they are aware and have arrangements for their medical equipment during the outage window. Document all contact attempts. This cannot be done for unplanned outages but is required for planned ones.","Notify the transmission operator of the planned outage","Request mutual aid crews in case the job runs over schedule","Submit the switching order to SCADA IT for pre-approval"],
+  a:1,
+  ex:"Planned outages differ from unplanned outages in one critical way: because you know in advance, customer notification is required before de-energization. For standard customers, this means verifying the advance notification was sent. For medical baseline customers, direct personal contact is required — you cannot assume they received and acted on an automated notification. They need time to arrange backup power for their medical equipment. This pre-outage contact and documentation is a life-safety obligation."
+ },
+ {
+  sec:'Feeder Knowledge',
+  passage:"At the start of his shift, a PSC is briefed by his relief that Tucker Feeder 4 was restored to normal configuration at 5:48 AM after a storm outage. Switch 4-5 was opened, Switch 4-NO-2 was closed, and Switch 4-8 was opened during the restoration. The outgoing PSC states: 'Everything should be back to normal.' At 7:15 AM, the incoming PSC receives a call from a crew lead who says his crew is arriving at Switch 4-5 to perform scheduled maintenance — 'Our work order says Switch 4-5 should be open from last night's outage so we can work on it.'",
+  q:"What is the correct action?",
+  opts:["Tell the crew lead: 'The outgoing PSC confirmed normal configuration — Switch 4-5 is closed. Do not work on it without a clearance.'","Tell the crew lead: 'The outgoing PSC said everything was restored, so your work order information may be correct. Use your own judgment.'","Verify the actual current status of Switch 4-5 in SCADA before making any statement to the crew. If SCADA shows it open, confirm with field observation before assuming the outgoing PSC's 'normal' statement means Switch 4-5 is closed. Do not allow any work on the switch until its actual position is confirmed and the proper clearance is issued.","Call the outgoing PSC and ask him to confirm","Tell the crew lead to operate Switch 4-5 and see what happens"],
+  a:2,
+  ex:"'Everything is back to normal' during shift handoff is not sufficient for equipment that was operated during the prior shift. The incoming PSC must independently verify SCADA status and not assume the outgoing PSC's summary is complete or accurate. In this case, SCADA verification plus field confirmation is the right approach before any work begins. The crew's work order information (that 4-5 was opened) could be correct if restoration to 'normal' was incompletely performed. Always verify; never assume."
+ },
+ {
+  sec:'Storm Safety',
+  passage:"During a severe ice storm, a PSC has multiple outages across the district. A crew lead radios: 'I'm at the downed wire location on Highway 78. The wire is definitely energized — I can see it sparking in the road median. There's a car stopped about 10 feet from the wire. The driver's window is down and they're asking me if they need to move their car.' The crew lead asks: 'Do I tell them to get out of the car?'",
+  q:"What instruction should the PSC provide to the crew lead to relay to the driver?",
+  opts:["Tell the driver to get out and run away from the wire as fast as possible","Tell the driver to stay in the car, keep all windows and doors closed, and do not touch the outside of the vehicle. If the car is not touching the wire and is not on fire, the safest place is inside the vehicle. Instruct the driver to call 911 if they haven't already. The crew lead should not approach the wire.","Tell the driver to carefully drive away from the wire slowly","It is safe to touch an energized wire if you use rubber gloves","The crew lead should pick up the wire and move it aside to let the car pass"],
+  a:1,
+  ex:"An energized downed wire creates a ground gradient — electricity radiates outward from the contact point in decreasing concentric zones. A person inside a car is insulated from ground potential by the car's tires. Exiting the car means stepping from vehicle potential to ground potential — potentially through a fatal gradient. The correct instruction is to STAY IN THE CAR with windows and doors closed unless the car is on fire. This is one of the most important public safety messages in utility operations."
+ },
+ {
+  sec:'Documentation',
+  passage:"A PSC is logging a clearance. She has the following information: Clearance 6102, crew lead: B. Thompson, section covered: Riverside Feeder 9 between Switch 9-3 and Switch 9-4, time issued: 14:23, system blocks applied to Switch 9-3 and Switch 9-4 in SCADA. She logs: 'Clearance issued to crew. System blocked.'",
+  q:"What is wrong with this log entry and what should it include?",
+  opts:["The log entry is complete and correct","The log entry is missing critical information: clearance number (6102), crew lead name (B. Thompson), exact section covered (Feeder 9, Switch 9-3 to 9-4), time issued (14:23), and specific equipment blocked in SCADA (Switch 9-3 and Switch 9-4). A complete log entry includes all of these elements with accurate timestamps.","The log entry only needs the clearance number and crew lead name","Log entries do not need to specify which SCADA blocks were applied","The section covered is not required in a clearance log"],
+  a:1,
+  ex:"A clearance log entry must be a complete, standalone record that tells anyone who reads it exactly what was done, to what equipment, by whom, and when. 'Clearance issued to crew. System blocked.' contains none of the critical identifying information. In a safety investigation, an incomplete log entry cannot demonstrate that proper procedures were followed. Complete log entries: clearance number, crew lead name, exact section covered (feeder name and switch IDs), time issued, and SCADA blocks applied with specific device identification."
+ },
+ {
+  sec:'Protection Coordination',
+  passage:"A PSC receives separate trouble calls from customers at three different locations all at the same time: Maple Street (6 customers out), Oak Avenue (4 customers out), and Birch Lane (5 customers out). SCADA shows no feeder circuit breakers or reclosers have tripped. All three locations are on the same feeder but on three different lateral taps.",
+  q:"What is the most likely cause of these simultaneous outages, and what is the appropriate response?",
+  opts:["The feeder circuit breaker has tripped — attempt remote reclose","A substation transformer has failed — activate major event protocol","Lightning has simultaneously caused three separate lateral fuse operations — a common scenario during thunderstorms. Dispatch three crews to replace fuses on each lateral tap. These are independent outage incidents from the same weather event, not a single fault.","One large fault on the main feeder has caused all three outages — dispatch one crew to patrol the main feeder","Underground cable failure on the main feeder — dispatch cable locating crew"],
+  a:2,
+  ex:"The key indicators: three simultaneous small-customer-count outages, no feeder protection operation (no breaker/recloser trip in SCADA), all on different lateral taps of the same feeder. This is the classic multiple simultaneous fuse operation pattern seen during lightning storms — individual lightning strikes or induced surges causing individual lateral fuses to blow independently. The response is three separate dispatches (or one crew cycling through all three). These are independent incidents from the same cause, not a single system fault."
+ },
+ {
+  sec:'Mutual Aid',
+  passage:"During a major hurricane recovery operation, Georgia Power has received 12 mutual aid crews from utilities in other states. A PSC in District 7 has been assigned 4 of these crews. The crew leaders are experienced linemen but are unfamiliar with Georgia Power's system, equipment labeling conventions, and local geography.",
+  q:"What is the PSC's primary obligation when integrating mutual aid crews into operations?",
+  opts:["Send the mutual aid crews directly to outage locations — they're experienced linemen and can figure out the local system","Brief each mutual aid crew lead on the district's system layout, feeder numbering conventions, local equipment labeling, and geographic boundaries. Issue switching orders and clearances for mutual aid crews exactly as you would for regular Georgia Power crews. Document all mutual aid crew assignments in OMS.","Assign mutual aid crews only to non-switching tasks since they're unfamiliar with the system","Give mutual aid crews independence to manage their own assignments without PSC involvement","Assign mutual aid crews to the easiest jobs only"],
+  a:1,
+  ex:"Mutual aid crews are skilled professionals but they don't know your specific system. Sending them into the field without briefing them on your feeder numbering, equipment labeling, and local geography creates safety risk — they may operate the wrong equipment or work outside their intended area. The PSC must: brief each crew on the local system, assign them to specific geographic areas, issue proper switching orders and clearances for all their work, and track them in OMS exactly like regular crews. The safety obligations don't change for mutual aid."
+ },
+ {
+  sec:'System Knowledge',
+  passage:"A PSC's SCADA display shows a feeder with the following status after restoration switching: Switch 4-3 OPEN (was closed), Switch 4-NO-1 CLOSED (was open), Switch 4-6 OPEN (was closed). The previous shift's log shows this configuration was created during a storm outage restoration at 0315. The incoming PSC sees a crew work order for planned maintenance on Switch 4-6, scheduled to begin at 0800. The work order notes: 'Switch 4-6 is normally closed — verify status before beginning.'",
+  q:"What must the incoming PSC do before the maintenance crew begins work?",
+  opts:["Nothing — the work order says Switch 4-6 is normally closed, and the crew can see it's open, so they can start working","Brief the crew that the feeder is in a non-normal configuration due to storm switching, verify that Switch 4-6 being open is intentional and correctly represents the current system state, issue a proper clearance covering Switch 4-6, and ensure the crew understands the non-normal system configuration and its implications for their work boundaries.","Tell the crew to start work immediately since Switch 4-6 is already open","Call the previous PSC to confirm the switching configuration is correct before doing anything else","Restore the feeder to normal configuration before issuing the clearance"],
+  a:1,
+  ex:"The feeder is in a non-normal configuration from storm switching. Before any planned maintenance proceeds, the incoming PSC must: (1) fully understand and verify the current non-normal configuration, (2) ensure the maintenance crew understands the feeder is not in normal state — this affects what is energized on either side of their work location, (3) issue a proper clearance with correct limits given the current (not normal) configuration. Starting maintenance without this context could mean the crew has incorrect assumptions about what is energized adjacent to their work area."
+ },
+ {
+  sec:'Final Synthesis',
+  passage:"A Power Service Coordinator is alone on the midnight shift. At 0245, the following events occur within a 4-minute window: (1) Tucker Feeder 4 circuit breaker trips — 1,100 customers out, N.O. switch available. (2) SCADA alarm: Substation Transformer B at Riverside Substation shows abnormal temperature. (3) Crew lead J. Davis calls to say his crew is done with their work and releasing clearance 7701. (4) A customer calls reporting an energized downed wire near an elementary school.",
+  q:"What is the correct sequence of immediate actions?",
+  opts:["Handle events in the order received: feeder trip first, then transformer alarm, then clearance release, then downed wire","All four events are equal priority — handle them simultaneously","Immediately: (1) Call 911 about the energized downed wire near the school (public safety — takes 30 seconds). (2) Process clearance 7701 release with J. Davis (safety-critical — someone is waiting to leave a work site). (3) Execute restoration switching for Tucker Feeder 4 (restores 1,100 customers with no crew). (4) Notify supervisor about the Riverside transformer temperature alarm and log it for monitoring. Document all actions as you go.","Call your supervisor first and ask for guidance before taking any action","Focus only on the feeder trip — it has the most customers affected"],
+  a:2,
+  ex:"This tests priority synthesis under pressure. The downed wire near a school is a public safety emergency that requires a 30-second phone call to 911 — do this immediately. Processing J. Davis's clearance release is life-safety-critical — his crew is standing at a work site unable to leave until the clearance is processed. These two actions happen in the first 2 minutes. Tucker Feeder 4 switching restores 1,100 customers with one remote switch operation. The transformer temperature alarm requires supervisor notification and monitoring but is not yet an emergency (it's abnormal, not a failure). Supervisor notification and logging complete the response. This is high-pressure, multi-priority PSC work."
+ }
+];
+
+// ═══════════════════════════════════════════════════════════════
+// FINAL EXAM — 25 QUESTIONS
+// ═══════════════════════════════════════════════════════════════
+const EXAM_Qs = [
+ {sec:'Power Systems',q:"Which voltage level is managed by Georgia Power's Power Service Coordinators?",opts:["500kV transmission","230kV transmission","115kV transmission","12.47kV primary distribution","Both 115kV and 12.47kV"],a:3,ex:"PSCs manage the primary distribution system at 12.47kV (and 25kV in some areas). Transmission voltages (115kV, 230kV, 500kV) are managed by Transmission System Operators in a separate operational group."},
+ {sec:'Power Systems',q:"What is the fundamental reason backfeed from solar panels is dangerous during a line clearance?",opts:["Solar panels produce DC which damages AC equipment","Grid-tied solar inverters can produce AC power onto a section the PSC has de-energized from the utility side, creating a live line where a crew believes it is dead","Solar panels reduce the feeder voltage, making voltage tests inaccurate","Backfeed from solar only occurs at night","Solar systems cannot produce enough voltage to be dangerous"],a:1,ex:"Grid-tied solar inverters synchronize to the grid and produce AC power that matches the grid's voltage and frequency. When a section is de-energized from the substation side, an active solar system in that section can continue to energize the conductors. A lineman who contacts what they believe is a de-energized conductor can be electrocuted."},
+ {sec:'Equipment',q:"A recloser has attempted to reclose 3 times and locked open. What does this definitively indicate?",opts:["The recloser needs a firmware update","A permanent fault exists on the feeder section downstream of the recloser — the fault was present on all three reclose attempts","The substation transformer is overloaded","The feeder is energized and operating normally","A momentary fault has been successfully cleared"],a:1,ex:"A recloser that locks open after 3 attempts has determined the fault is permanent — it was present each time the recloser tried to restore the circuit. This tells the PSC exactly where to direct crew resources: downstream of the recloser's location, to find and repair the permanent fault."},
+ {sec:'Equipment',q:"The load-break vs. non-load-break distinction for switches matters because:",opts:["Load-break switches are more expensive and should be used sparingly","A non-load-break switch operated while current is flowing will arc violently, potentially destroying the switch and injuring the operator. It must only be operated with no current flowing.","Load-break switches require special operating procedures not covered in switching orders","Non-load-break switches are used only in substations","The distinction only matters for underground equipment"],a:1,ex:"This is a fundamental equipment safety distinction. Non-load-break switches are not designed to interrupt current — operating one under load causes arcing that can destroy the switch and create a serious safety hazard. Always confirm switch type before authorizing field operation."},
+ {sec:'Outage Management',q:"What is the primary reason a PSC should evaluate switching options BEFORE dispatching a crew for fault repair?",opts:["Switching is required by regulation before crew dispatch","Restoration switching can restore a significant percentage of affected customers immediately, without waiting for physical repairs to be completed — maximizing customers restored per unit of time","Switching eliminates the need for crew dispatch in most cases","Crews are almost always unavailable, making switching the only viable option","Switching is required to safely de-energize equipment for crew work"],a:1,ex:"Restoration switching (closing N.O. switches to restore customers from alternate feeders) can restore 50–80% of affected customers in minutes, before a crew arrives at the fault location. This directly improves outage duration metrics and customer satisfaction. Evaluating switching first is the hallmark of effective PSC response."},
+ {sec:'Outage Management',q:"A medical baseline customer (home oxygen concentrator) is in an outage area. The outage has just occurred. What is required?",opts:["Contact the customer only if the outage exceeds 4 hours","Check OMS for the medical baseline flag, attempt direct outbound contact with the customer, document all contact attempts and outcomes, and notify supervisor — regardless of outage duration","Medical baseline customers are handled by customer service, not PSCs","No additional action — send a standard automated notification","Wait to see if the customer calls in before taking action"],a:1,ex:"Medical baseline customers have registered with Georgia Power because their medical equipment is life-sustaining. An outage of any duration creates risk. Required immediate actions: OMS flag check, direct outbound contact attempt, complete documentation, and supervisor notification. These obligations exist regardless of outage duration."},
+ {sec:'Outage Management',q:"A PSC has given a 2-hour ETR for a feeder outage. The crew reports the damage is worse than initially assessed — it will take 6 hours. What is the correct action?",opts:["Keep the 2-hour ETR to avoid alarming customers","Immediately update the ETR in OMS to reflect the revised 6-hour estimate. The automated notification system will update affected customers. Proactively contact critical accounts about the revised ETR.","Cancel the ETR entirely and issue no further estimate","Wait until the 2-hour ETR has passed before updating","Tell the crew to work faster to meet the original ETR"],a:1,ex:"ETR accuracy is critical throughout an outage — not just at the initial estimate. When conditions change, the ETR must be updated immediately so the automated notification system can update customers and so critical accounts can be contacted. A missed ETR that was never updated is worse than a realistic extended ETR provided promptly."},
+ {sec:'Switching',q:"The mandatory read-back procedure requires that when a PSC reads a switching step, the operator must:",opts:["Nod or verbally acknowledge 'okay' before executing","Read the step back verbatim to the PSC, wait for the PSC's confirmation that the read-back is correct, and only then execute the step — followed by reporting completion","Immediately execute the step and confirm afterward","Read back only the switch name and omit the feeder identification","Complete the step and then call the PSC to report any problems"],a:1,ex:"The read-back sequence: PSC reads step → operator reads back verbatim (every word) → PSC confirms correct → operator executes → operator reports completion. Every element is required. An incomplete or abbreviated read-back does not satisfy the requirement — the PSC must require a complete verbatim read-back before confirming any step."},
+ {sec:'Switching',q:"Before issuing a clearance, which of the following checks is specifically related to the risk of electrocution from an unexpected energy source?",opts:["Verifying the ETR is set in OMS","Checking for distributed generation customers (solar, generators) in the section that could backfeed the work area","Confirming the crew lead's certification level","Verifying the switching order was created in the current shift","Checking that the weather is favorable for outdoor work"],a:1,ex:"The DG backfeed check is specifically a life-safety step addressing the risk that the 'de-energized' section is actually being energized by a customer-owned source. All other pre-clearance steps are important, but this specific check addresses the unique and potentially fatal risk of backfeed electrocution."},
+ {sec:'Switching',q:"What happens to a section if the PSC closes a normally-open switch without first opening the sectionalizing switches that isolate a faulted section?",opts:["Power is restored correctly to all customers","The N.O. switch closes into the live fault, immediately causing the adjacent feeder (now also connected to the fault) to trip — potentially creating a second, larger outage","The N.O. switch refuses to close due to a built-in safety interlock","Nothing — the protection system prevents any harm","The fault automatically clears when the N.O. switch closes"],a:1,ex:"This is the most critical error in restoration switching. If you close the N.O. switch before isolating the fault, you connect a healthy feeder directly to a live fault. The adjacent feeder's protection will immediately detect the fault and trip, taking down customers on that feeder as well. Always: isolate the fault (open sectionalizing switches) BEFORE closing any N.O. switch."},
+ {sec:'Switching',q:"Three conditions must be verified before restoring a switch after a clearance release. Which option lists all three correctly?",opts:["ETR updated, crew has departed, SCADA status shows closed","Crew lead formally released the clearance, all LOTO locks and tags removed, no overlapping clearances exist on the section being restored","Supervisor approved, weather is clear, system block removed","Outage documented, crew marked job complete in OMS, switch status verified in SCADA","Crew lead confirmed, adjacent feeder loaded below 80%, ETR finalized"],a:1,ex:"The three mandatory pre-restoration verifications: (1) formal clearance release from the crew lead who took it, (2) all LOTO locks and tags removed, (3) no overlapping clearances on the section. Additionally, the system block must be removed from SCADA. All four steps must be completed before restoring."},
+ {sec:'SCADA',q:"SCADA shows: FI-A TRIPPED, FI-B TRIPPED, FI-C CLEAR, FI-D CLEAR. The feeder circuit breaker is open. Which switching operation correctly isolates the fault and preserves the ability to restore downstream sections?",opts:["Close the feeder circuit breaker and wait for it to trip again to get more data","Open the sectionalizing switch at FI-B (isolating the section between B and C), then evaluate closing the N.O. switch on the far side of FI-C to restore customers beyond the fault from an alternate feeder","Open the switch at FI-A — the first indicator that tripped","Close all sectionalizing switches to maximize flow","Open the switch at FI-D — the last clear indicator"],a:1,ex:"FI-B is the last TRIPPED indicator and FI-C is the first CLEAR — the fault is between B and C. Opening the switch at FI-B isolates that section. Customers from FI-C onward are on the healthy side of the isolation and can potentially be restored by closing the N.O. switch if the adjacent feeder has capacity. This is the optimal isolation-and-tie restoration switching sequence."},
+ {sec:'SCADA',q:"A field crew reports that a switch they were directed to open appears to already be open physically. SCADA shows the switch as closed. What is the most important implication of this discrepancy?",opts:["SCADA needs to be recalibrated — trust the field observation and proceed","This is a critical situation. The switching order was based on a SCADA status that does not match field reality. The PSC must halt the switching operation, investigate the discrepancy, and determine the actual system configuration before any further steps are taken.","The switch is probably in mid-operation — wait 60 seconds for it to complete","Have the crew operate the switch to force it closed to match SCADA","The discrepancy is not operationally significant — continue"],a:1,ex:"A SCADA-field discrepancy means the PSC's understanding of system configuration may be wrong. The switching order was built on the assumption that the switch was closed (as SCADA showed). If it's actually already open, the circuit is already in a different configuration than assumed — and downstream switching steps may produce unexpected results. Stop everything. Determine actual field status. Rebuild situational awareness. Then proceed."},
+ {sec:'Critical Accounts',q:"During a major storm, a PSC has limited crew resources. A nursing home and a non-critical commercial building are both in the same outage. Which statement about prioritization is correct?",opts:["Both customers should be treated equally — no customer gets priority over another","The nursing home must be prioritized for restoration switching and crew dispatch above the commercial building, regardless of which outage involves more total customers","Commercial buildings generate more revenue, so they have priority","Priority is determined by which account called in the outage first","Priority is determined by how long each customer has been waiting"],a:1,ex:"Critical account status overrides standard triage criteria. Nursing homes with vulnerable residents face genuine life-safety risks during extended outages. Georgia Power's critical account protocols require prioritizing these customers for restoration above general commercial or residential customers, regardless of other factors like call order or customer count."},
+ {sec:'Outage Management',q:"What does protective coordination mean in the context of distribution fuses?",opts:["Coordinating protection with the transmission system during major events","The distribution protection system is designed so that the smallest, most downstream fuse blows first, protecting upstream equipment and limiting outage scope — a fault on a lateral blows the lateral fuse before the feeder recloser trips","Coordinating protection settings between adjacent utilities","The schedule for replacing aging fuses across the distribution system","Ensuring all fuses on a feeder are the same rating for consistency"],a:1,ex:"Protective coordination is the layered protection philosophy: fuses are sized and timed so that the device closest to the fault operates first. A fault on a lateral should blow the lateral fuse, not trip the feeder recloser or substation breaker. This limits outage scope to the smallest possible area. When this coordination is working correctly, a fault on Oak Street blows Oak Street's fuse — not Tucker Feeder 4's circuit breaker."},
+ {sec:'Communication',q:"A PSC reads switching step 7 to a field operator: 'Close Switch Riverside 3-NO-1 on Riverside Feeder 3.' The operator reads back: 'Close Switch Riverside 3-NO-1.' The PSC should:",opts:["Confirm the read-back — the switch name was correct","Do not confirm. The operator omitted 'on Riverside Feeder 3.' Require a complete verbatim read-back: 'Close Switch Riverside 3-NO-1 ON RIVERSIDE FEEDER 3.' Confirm only after a complete, correct read-back.","Accept the partial read-back and note it in the log","Confirm verbally but mark the step as a read-back deficiency","Tell the operator to try again later"],a:1,ex:"Read-back must be verbatim. The feeder identifier ('on Riverside Feeder 3') is part of the step because it uniquely identifies which switch is being operated. A Switch 3-NO-1 might exist on multiple feeders. An incomplete read-back doesn't confirm the operator intends to operate the right switch on the right feeder. Require the complete read-back before confirming."},
+ {sec:'Switching',q:"Why must a PSC verify the receiving feeder's capacity before closing a normally-open switch during restoration switching?",opts:["It is a regulatory requirement but has no operational significance","The N.O. switch may not physically close if the receiving feeder is overloaded","Adding load to an already heavily-loaded feeder can cause it to trip — creating a second outage in addition to the existing one, making the overall situation worse","Feeder capacity only matters during planned switching, not emergency restoration","The receiving feeder's capacity affects the speed at which customers' power is restored"],a:2,ex:"Overloading the receiving feeder causes its protection (circuit breaker or recloser) to trip. This takes the receiving feeder's existing customers offline in addition to failing to restore the transferred customers. The net result: more customers out than before. Always verify: current load + transferred load < rated capacity before closing any N.O. switch."},
+ {sec:'Storm Response',q:"During storm response, a public safety hazard (energized downed wire in a roadway) should be addressed by:",opts:["Waiting until a crew is available to physically move the wire","Notifying 911 immediately so law enforcement can block the area, regardless of crew availability — then dispatching a crew when one is free","Telling nearby residents to stay inside until the crew arrives","Assuming the wire is de-energized since the feeder tripped","Requesting mutual aid crews before contacting 911"],a:1,ex:"Public safety hazard response starts with 911. Law enforcement can block the roadway and prevent people from approaching the wire in minutes — faster than any crew can respond. This action takes 30 seconds and can prevent electrocution deaths. A crew is still needed to safely remove the wire, but 911 notification happens immediately, in parallel with other response actions."},
+ {sec:'Shift Handoff',q:"Which element of shift handoff has the highest life-safety consequence if omitted?",opts:["The number of customer complaints during the shift","Active clearances — the crew lead who holds them, the exact section covered, and the prohibition on any switching affecting that section until formal release","The weather forecast for the incoming shift","A summary of ETR accuracy during the outgoing shift","The number of switching orders executed during the shift"],a:1,ex:"An active clearance that is not communicated during handoff leaves the incoming PSC unaware that a crew is working on de-energized equipment. If the incoming PSC performs any switching that affects that section — even inadvertently — the crew can be energized. Clearance handoff is the single highest life-safety element of shift turnover. All other handoff items are operationally important but do not have the same immediate fatality risk."},
+ {sec:'Equipment',q:"A pad-mounted transformer cabinet in a residential neighborhood shows signs of overheating and is humming loudly. A neighbor asks if it's safe to open the cabinet door to see what's inside. What is the correct guidance?",opts:["Opening the cabinet is safe if you use rubber gloves","Only trained utility personnel may open the cabinet — the primary compartment contains 12,000 volts. The neighbor must stay away from the cabinet and the PSC should dispatch a crew immediately.","The cabinet can be opened by anyone during daylight hours","Opening the cabinet is safe if the cabinet is not hot to the touch","The humming is normal — no action is needed"],a:1,ex:"Pad-mounted transformer cabinets contain 12,000 volts (12.47kV) on the primary side. A member of the public who opens this cabinet and contacts the primary terminals will be electrocuted. The cabinet locks exist to prevent exactly this. The guidance is absolute: stay away, do not touch, do not open. Crew dispatch is immediate."},
+ {sec:'SCADA',q:"Why is SCADA data described as 'a model of the system' rather than 'the system itself'?",opts:["SCADA only shows transmission equipment, not distribution","SCADA data can be incorrect due to communication failures between field devices and the control system, stale readings, device malfunctions, or incorrect labeling — requiring cross-reference with field observations and OMS data","SCADA is updated manually by operators, not automatically","SCADA only shows equipment operated in the last 24 hours","SCADA is designed to be intentionally approximate to avoid over-reliance"],a:1,ex:"SCADA's data is only as good as the communication link between field sensors and the control system. Communication failures, device malfunctions, and incorrect labeling can all result in SCADA showing a status that doesn't match actual field conditions. This is why PSCs are trained to cross-reference SCADA with field observations and OMS data — especially when making safety-critical decisions like issuing clearances or performing restoration switching."},
+ {sec:'Role',q:"A PSC is coordinating a crew during a planned outage. The crew lead says: 'I want to change the sequence of steps 6 and 7 in the switching order — it would be more efficient to do 7 before 6.' What is the correct response?",opts:["Allow the crew lead to change the sequence — he's the experienced one","Agree to the change verbally and make a mental note","The switching order sequence cannot be changed in the field without formal authorization. The PSC must evaluate whether the sequence change is safe (some steps are order-dependent for safety reasons), update the switching order formally if the change is approved, and ensure the revised sequence is documented. No informal step re-ordering is permitted.","Deny all changes — switching orders can never be modified","Tell the crew lead it doesn't matter — do whatever is easiest"],a:2,ex:"Switching order steps are sequenced deliberately — some steps depend on previous steps for safety (you cannot close a switch on an energized line until you've confirmed the section is de-energized). Informal field reordering without evaluation is dangerous. If the crew lead believes a sequence change would be beneficial, the PSC must evaluate whether the change is safe, formally update the switching order if approved, and document the change. No undocumented step reordering."},
+ {sec:'Outage Management',q:"Three customers in the same block all report a 'blink' — power went out for 2–3 seconds and came back on. SCADA shows no feeder breaker or recloser lockout. What most likely occurred and what action is required?",opts:["A feeder circuit breaker tripped and reclosed successfully — dispatch a crew to patrol","A recloser downstream of the substation detected a temporary fault (likely animal or tree contact), operated to clear the fault, and automatically reclosed successfully — restoring power. This is a momentary outage. Monitor for reoccurrence. Crew dispatch is generally not required unless the event repeats.","A substation transformer is failing — notify supervisor immediately","Underground cable fault — dispatch cable locating crew","Customer wiring problems — refer to electrician"],a:1,ex:"A 2–3 second blink with automatic restoration and no protection lockout is the classic signature of a successful recloser operation: temporary fault detected → recloser opened → fault cleared (branch fell away, animal left) → recloser closed → power restored automatically. No crew dispatch is needed unless the event repeats (indicating the fault may be recurring or permanent). Log the event and monitor."},
+ {sec:'Switching',q:"What is the purpose of a system block applied by the PSC in SCADA during an active clearance?",opts:["It automatically generates the clearance number in OMS","It prevents any operator from remotely operating the blocked device while the clearance is active — providing a software-level safety layer in addition to physical LOTO in the field","It disconnects the customer's billing during the outage","It prevents the feeder from automatically reclosing","It locks the PSC's SCADA workstation to prevent accidental clicks"],a:1,ex:"A system block in SCADA is the control room equivalent of a physical padlock in the field. Even if another operator accidentally clicks on a blocked device in the SCADA interface — or if someone intentionally tries to operate it without knowing about the clearance — the system block prevents the operation. This software protection layer is required for every switch and breaker covered by an active clearance."},
+ {sec:'Final Synthesis',q:"A PSC discovers during a shift that the prior shift's log has no record of a clearance for a crew currently working in the field, but crew lead R. Wilson calls to say he's releasing 'clearance 8802' which he received 'last shift.' The clearance is not in OMS. What is the correct response?",opts:["Accept the verbal release from R. Wilson and close the clearance in OMS","This requires careful handling: do not restore any equipment until the situation is fully understood. Work with R. Wilson to confirm exactly what section was covered and what equipment was de-energized under the undocumented clearance. Investigate the prior shift's log for any related switching. Only after fully reconstructing the clearance boundaries should restoration proceed — and only after verifying LOTO removal from R. Wilson's crew. Document everything about the discovery and resolution. Notify supervisor.","Restore the equipment immediately since R. Wilson says the work is done","Tell R. Wilson that undocumented clearances don't count and have him re-take a new one","This is a normal situation — some clearances are issued verbally without OMS documentation"],a:1,ex:"An undocumented clearance in OMS is a serious safety and compliance issue. The incoming PSC cannot simply accept a verbal release without understanding what the clearance covered — restoring equipment without knowing the exact section could energize adjacent equipment or a section where other work is being performed. The PSC must reconstruct the clearance by working with the crew lead, investigate the prior shift for any related records, verify all LOTO removal, and only then restore — documenting the entire discovery process. Supervisor notification is required. This is a process failure that must be reported."}
+];
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+const S = {
+ mp:{}, simPassed:false, examPassed:false, examAttempts:0,
+ curMod:null, curLesson:0, quizAns:[], simAns:[], examAns:[]
+};
+MODS.forEach(m=>{ S.mp[m.id]={read:0,qDone:false,qScore:0}; });
+try{
+ const sv=localStorage.getItem('psc2_v1');
+ if(sv){const p=JSON.parse(sv);S.simPassed=p.simPassed||false;S.examPassed=p.examPassed||false;S.examAttempts=p.examAttempts||0;if(p.mp)Object.keys(p.mp).forEach(k=>{if(S.mp[k])S.mp[k]=p.mp[k];});}
+}catch(e){}
+
+function save(){try{localStorage.setItem('psc2_v1',JSON.stringify({mp:S.mp,simPassed:S.simPassed,examPassed:S.examPassed,examAttempts:S.examAttempts}));}catch(e){}}
+
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('screen-'+id).classList.add('active');
+ const sc=document.getElementById('screen-'+id).querySelector('.scroll');
+ if(sc)sc.scrollTop=0;
+}
+function goHome(){renderHome();showScreen('home');}
+
+// ═══════════════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════════════
+function renderHome(){
+ const list=document.getElementById('modlist');
+ list.innerHTML='';
+ let done=0,total=MODS.length*2;
+ MODS.forEach((m,idx)=>{
+  const p=S.mp[m.id];
+  const ld=p.read>=m.lessons.length,qd=p.qDone;
+  if(ld)done++;if(qd)done++;
+  const prevOk=idx===0||S.mp[MODS[idx-1].id].qDone;
+  const locked=!prevOk&&idx>0;
+  const card=document.createElement('div');
+  card.className='mod-card';
+  card.innerHTML=`<div class="mod-head"><div class="mod-icon ${m.ic}"><i class="ti ${m.icon}" aria-hidden="true"></i></div>
+   <div><div class="mod-title">${idx+1}. ${m.title}</div><div class="mod-sub">${m.lessons.length} lessons · ${m.quiz.length} quiz questions · 100% required</div></div></div>
+   <div class="tags">
+    <span class="tag ${ld?'td':'tl'}">${ld?'✓ Lessons':'Lessons'}</span>
+    <span class="tag ${qd?'td':locked?'tk':'tq'}">${qd?'✓ Quiz passed':locked?'🔒 Locked':'Quiz'}</span>
+   </div>
+   ${locked?`<div style="font-size:13px;color:#8e8e93;text-align:center;padding:4px 0">Pass Module ${idx} quiz to unlock</div>`
+   :`<div class="mod-btns">
+    <button class="btn bg" onclick="startLearn('${m.id}')">${ld?'Review lessons':'Start lessons'}</button>
+    <button class="btn bp ${!ld?'btn-dis':''}" onclick="startQuiz('${m.id}')">${qd?'Retake quiz':'Take quiz (100%)'}</button>
+   </div>`}`;
+  list.appendChild(card);
+ });
+ const pct=Math.round(done/total*100);
+ document.getElementById('hfill').style.width=pct+'%';
+ document.getElementById('hpct').textContent=pct+'% complete'+(S.examPassed?' — Certified! 🎉':'');
+ const allModsDone=MODS.every(m=>S.mp[m.id].qDone);
+ const sarea=document.getElementById('simarea');
+ const earea=document.getElementById('examarea');
+ if(!allModsDone){
+  sarea.innerHTML='';earea.innerHTML='';
+ } else if(!S.simPassed){
+  sarea.innerHTML=`<div class="sim-banner">
+   <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">PSC Simulation Test Unlocked</div>
+   <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-bottom:14px">All modules complete. Pass the EEI-style simulation test before the final exam. 100% required.</div>
+   <button class="btn btn-full" style="background:#fff;color:#1B4F8A;font-weight:700" onclick="startSim()">Begin Simulation Test (20 questions)</button>
+  </div>`;
+  earea.innerHTML=`<div class="ulocked"><i class="ti ti-lock" style="font-size:22px;color:#c7c7cc" aria-hidden="true"></i><div style="font-size:14px;color:#8e8e93;margin-top:6px">Pass the simulation test to unlock the final exam</div></div>`;
+ } else if(!S.examPassed){
+  sarea.innerHTML=`<div class="gb" style="border-radius:14px;text-align:center;padding:16px"><i class="ti ti-check" style="color:#065F46;font-size:20px" aria-hidden="true"></i><div style="font-weight:600;color:#065F46;margin-top:4px">Simulation Test Passed ✓</div></div>`;
+  earea.innerHTML=`<div class="uunlocked"><div style="font-size:16px;font-weight:700;color:#78350F;margin-bottom:4px">Final Certification Exam Unlocked</div><p style="font-size:13px;color:#78350F;margin-bottom:14px">25 questions — 100% required — this is your certification exam.</p><button class="btn bam btn-full" onclick="startExam()">Begin Final Exam</button></div>`;
+ } else {
+  sarea.innerHTML='';
+  earea.innerHTML=`<div class="ucomplete"><div style="font-size:24px;margin-bottom:8px">🎉 Certified</div><div style="font-size:15px;font-weight:600;color:#065F46;margin-bottom:4px">Course Complete</div><div style="font-size:13px;color:#065F46">You have passed all modules, the simulation test, and the final exam with 100%. You are prepared for the PSC role at Georgia Power.</div></div>`;
+ }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEARN
+// ═══════════════════════════════════════════════════════════════
+function startLearn(id){S.curMod=id;S.curLesson=0;renderLesson();showScreen('learn');}
+function renderLesson(){
+ const m=MODS.find(x=>x.id===S.curMod),idx=S.curLesson,l=m.lessons[idx],isLast=idx===m.lessons.length-1;
+ document.getElementById('ltitle').textContent=m.title;
+ document.getElementById('lsub').textContent=`Lesson ${idx+1} of ${m.lessons.length}`;
+ document.getElementById('lbody').innerHTML=`
+  <div class="pb" style="margin-bottom:16px"><div class="pf" style="width:${Math.round((idx+1)/m.lessons.length*100)}%"></div></div>
+  <div style="font-size:19px;font-weight:700;margin-bottom:14px;line-height:1.3">${l.title}</div>
+  <div class="lb">${l.html}</div>`;
+ document.getElementById('lnav').innerHTML=`
+  ${idx>0?`<button class="btn bg" style="flex:1" onclick="S.curLesson--;renderLesson()"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>`:'<div style="flex:0.4"></div>'}
+  ${!isLast
+   ?`<button class="btn bp" style="flex:3" onclick="S.curLesson++;S.mp['${m.id}'].read=Math.max(S.mp['${m.id}'].read,S.curLesson+1);save();renderLesson()">Next lesson <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`
+   :`<button class="btn bp" style="flex:3" onclick="finishLessons('${m.id}')">Done — take the quiz <i class="ti ti-check" aria-hidden="true"></i></button>`}`;
+ document.getElementById('screen-learn').querySelector('.scroll').scrollTop=0;
+}
+function finishLessons(id){S.mp[id].read=MODS.find(x=>x.id===id).lessons.length;save();goHome();}
+
+// ═══════════════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════════════
+function startQuiz(id){S.curMod=id;S.quizAns=[];renderQuizQ(0);showScreen('quiz');}
+function renderQuizQ(idx){
+ const m=MODS.find(x=>x.id===S.curMod),q=m.quiz[idx],ans=S.quizAns[idx],L='ABCDE';
+ document.getElementById('qtitle').textContent=m.title+' — Quiz';
+ let h=`<div class="qmeta">${m.title}</div><div class="qcount">Question ${idx+1} of ${m.quiz.length}</div>
+  <div class="qpass">100% required to pass and unlock the next module</div>
+  <div class="pb" style="margin-bottom:14px"><div class="pf" style="width:${Math.round((idx+1)/m.quiz.length*100)}%"></div></div>
+  <div class="qtext">${q.q}</div>`;
+ q.opts.forEach((o,i)=>{
+  let c='opt';
+  if(ans!==undefined){if(i===q.a)c+=' correct reveal disabled';else if(i===ans)c+=' wrong disabled';else c+=' disabled';}
+  h+=`<button class="${c}" onclick="ansQ(${i},${idx})">${L[i]}. ${o}</button>`;
+ });
+ if(ans!==undefined)h+=`<div class="exbox">${q.ex}</div>`;
+ document.getElementById('qbody').innerHTML=h;
+ document.getElementById('screen-quiz').querySelector('.scroll').scrollTop=0;
+ const act=document.getElementById('qact');
+ if(ans!==undefined){
+  act.style.display='block';
+  act.innerHTML=idx<m.quiz.length-1
+   ?`<button class="btn bp btn-full" onclick="renderQuizQ(${idx+1})">Next question <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`
+   :`<button class="btn bp btn-full" onclick="finishQuiz('${S.curMod}')">See results <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`;
+ }else{act.style.display='none';}
+}
+function ansQ(c,i){if(S.quizAns[i]!==undefined)return;S.quizAns[i]=c;renderQuizQ(i);}
+function finishQuiz(id){
+ const m=MODS.find(x=>x.id===id);
+ let correct=0;m.quiz.forEach((q,i)=>{if(S.quizAns[i]===q.a)correct++;});
+ const pct=Math.round(correct/m.quiz.length*100),passed=pct===100;
+ S.mp[id].qDone=passed;S.mp[id].qScore=pct;save();
+ document.getElementById('qact').style.display='none';
+ let ri='';
+ m.quiz.forEach((q,i)=>{const ok=S.quizAns[i]===q.a;ri+=`<div class="ritem"><span style="color:${ok?'#065F46':'#991B1B'};font-size:16px;flex-shrink:0">${ok?'✓':'✗'}</span><span>${q.q.slice(0,60)}${q.q.length>60?'...':''}</span></div>`;});
+ document.getElementById('qbody').innerHTML=`<div style="text-align:center;padding:20px 0 14px">
+  <div class="rscore">${pct}%</div>
+  <div class="rsub">${correct} of ${m.quiz.length} correct</div>
+  ${passed?`<div class="rpass">Quiz passed! 100% ✓ ${MODS.findIndex(x=>x.id===id)<MODS.length-1?'Next module unlocked.':''}</div>`:`<div class="rfail">100% required. Review the lessons carefully for any question you missed, then retake.</div>`}
+ </div>
+ <div style="margin-bottom:12px">${ri}</div>
+ ${!passed?`<button class="btn bp btn-full" style="margin-bottom:10px" onclick="startQuiz('${id}')">Retake quiz</button>`:''}
+ <button class="btn ${passed?'bp':'bg'} btn-full" onclick="goHome()">${passed?'Continue →':'Back to course'}</button>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SIMULATION TEST
+// ═══════════════════════════════════════════════════════════════
+function startSim(){S.simAns=[];renderSimQ(0);showScreen('sim');}
+function renderSimQ(idx){
+ const q=SIM_QUESTIONS[idx],ans=S.simAns[idx],L='ABCDE';
+ let h=`<div class="qmeta">PSC Simulation — ${q.sec}</div>
+  <div class="qcount">Question ${idx+1} of ${SIM_QUESTIONS.length}</div>
+  <div class="qpass">EEI-style scenario test · 100% required to unlock the final exam</div>
+  <div class="pb" style="margin-bottom:14px"><div class="pf" style="width:${Math.round((idx+1)/SIM_QUESTIONS.length*100)}%"></div></div>
+  <div class="pbox">${q.passage.replace(/\n/g,'<br>')}</div>
+  <div class="qtext">${q.q}</div>`;
+ q.opts.forEach((o,i)=>{
+  let c='opt';
+  if(ans!==undefined){if(i===q.a)c+=' correct reveal disabled';else if(i===ans)c+=' wrong disabled';else c+=' disabled';}
+  h+=`<button class="${c}" onclick="ansS(${i},${idx})">${L[i]}. ${o}</button>`;
+ });
+ if(ans!==undefined)h+=`<div class="exbox"><strong>Explanation:</strong> ${q.ex}</div>`;
+ document.getElementById('sbody').innerHTML=h;
+ document.getElementById('screen-sim').querySelector('.scroll').scrollTop=0;
+ const act=document.getElementById('sact');
+ if(ans!==undefined){
+  act.style.display='block';
+  act.innerHTML=idx<SIM_QUESTIONS.length-1
+   ?`<button class="btn bp btn-full" onclick="renderSimQ(${idx+1})">Next question <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`
+   :`<button class="btn bam btn-full" onclick="finishSim()">See results <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`;
+ }else{act.style.display='none';}
+}
+function ansS(c,i){if(S.simAns[i]!==undefined)return;S.simAns[i]=c;renderSimQ(i);}
+function finishSim(){
+ let correct=0;SIM_QUESTIONS.forEach((q,i)=>{if(S.simAns[i]===q.a)correct++;});
+ const pct=Math.round(correct/SIM_QUESTIONS.length*100),passed=pct===100;
+ if(passed){S.simPassed=true;save();}
+ let ri='';
+ SIM_QUESTIONS.forEach((q,i)=>{const ok=S.simAns[i]===q.a;ri+=`<div class="ritem"><span style="color:${ok?'#065F46':'#991B1B'};font-size:16px;flex-shrink:0">${ok?'✓':'✗'}</span><span><strong>${q.sec}</strong> — ${q.q.slice(0,55)}${q.q.length>55?'...':''}</span></div>`;});
+ document.getElementById('sact').style.display='none';
+ document.getElementById('sbody').innerHTML=`<div style="text-align:center;padding:20px 0 14px">
+  <div class="rscore">${pct}%</div>
+  <div class="rsub">${correct} of ${SIM_QUESTIONS.length} correct · 100% required</div>
+  ${passed?`<div class="rpass">Simulation test passed! 100% ✓ Final exam is now unlocked.</div>`:`<div class="rfail">100% required. Review each missed scenario — understand WHY the correct answer is correct before retaking.</div>`}
+ </div>
+ <div style="margin-bottom:12px">${ri}</div>
+ ${!passed?`<button class="btn bam btn-full" style="margin-bottom:10px" onclick="startSim()">Retake simulation test</button>`:''}
+ <button class="btn ${passed?'bp':'bg'} btn-full" onclick="goHome()">${passed?'Continue to final exam →':'Back to course'}</button>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FINAL EXAM
+// ═══════════════════════════════════════════════════════════════
+function startExam(){S.examAns=[];S.examAttempts++;renderExamQ(0);showScreen('exam');}
+function renderExamQ(idx){
+ const q=EXAM_Qs[idx],ans=S.examAns[idx],L='ABCDE';
+ let h=`<div class="qmeta">Final Exam — ${q.sec}</div>
+  <div class="qcount">Question ${idx+1} of ${EXAM_Qs.length}</div>
+  <div class="qpass">Certification exam · 100% required · Attempt ${S.examAttempts}</div>
+  <div class="pb" style="margin-bottom:14px"><div class="pf" style="width:${Math.round((idx+1)/EXAM_Qs.length*100)}%"></div></div>
+  <div class="qtext">${q.q}</div>`;
+ q.opts.forEach((o,i)=>{
+  let c='opt';
+  if(ans!==undefined){if(i===q.a)c+=' correct reveal disabled';else if(i===ans)c+=' wrong disabled';else c+=' disabled';}
+  h+=`<button class="${c}" onclick="ansE(${i},${idx})">${L[i]}. ${o}</button>`;
+ });
+ if(ans!==undefined)h+=`<div class="exbox">${q.ex}</div>`;
+ document.getElementById('ebdy').innerHTML=h;
+ document.getElementById('screen-exam').querySelector('.scroll').scrollTop=0;
+ const act=document.getElementById('eact');
+ if(ans!==undefined){
+  act.style.display='block';
+  act.innerHTML=idx<EXAM_Qs.length-1
+   ?`<button class="btn bp btn-full" onclick="renderExamQ(${idx+1})">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`
+   :`<button class="btn bam btn-full" onclick="finishExam()">Submit exam <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`;
+ }else{act.style.display='none';}
+}
+function ansE(c,i){if(S.examAns[i]!==undefined)return;S.examAns[i]=c;renderExamQ(i);}
+function finishExam(){
+ let correct=0;EXAM_Qs.forEach((q,i)=>{if(S.examAns[i]===q.a)correct++;});
+ const pct=Math.round(correct/EXAM_Qs.length*100),passed=pct===100;
+ if(passed){S.examPassed=true;save();}
+ let ri='';
+ EXAM_Qs.forEach((q,i)=>{const ok=S.examAns[i]===q.a;ri+=`<div class="ritem"><span style="color:${ok?'#065F46':'#991B1B'};font-size:16px;flex-shrink:0">${ok?'✓':'✗'}</span><span><strong>${q.sec}</strong> — ${q.q.slice(0,55)}${q.q.length>55?'...':''}</span></div>`;});
+ document.getElementById('eact').style.display='none';
+ document.getElementById('ebdy').innerHTML=`<div style="text-align:center;padding:20px 0 14px">
+  <div class="rscore">${pct}%</div>
+  <div class="rsub">${correct} of ${EXAM_Qs.length} correct · Attempt ${S.examAttempts}</div>
+  ${passed?`<div class="rpass">🎉 Final exam passed! 100% — You are certified. You are prepared for the PSC role at Georgia Power.</div>`:`<div class="rfail">100% required for certification. Study every missed question and its explanation carefully before retaking.</div>`}
+ </div>
+ <div style="margin-bottom:12px">${ri}</div>
+ ${!passed?`<button class="btn bam btn-full" style="margin-bottom:10px" onclick="startExam()">Retake final exam</button>`:''}
+ <button class="btn ${passed?'bp':'bg'} btn-full" onclick="goHome()">${passed?'Back to home':'Back to course'}</button>`;
+}
+
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
+}
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 380">
+  <rect width="380" height="380" rx="72" fill="#0F2D55"/>
+  <polygon points="200,30 154,130 182,130 172,210 222,100 192,100 214,30" fill="#F5C842"/>
+  <text x="190" y="244" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">POWER SERVICE</text>
+  <text x="190" y="278" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">COORDINATOR</text>
+  <line x1="60" y1="297" x2="320" y2="297" stroke="#F5C842" stroke-width="1.5"/>
+  <text x="190" y="323" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="17" font-weight="400" fill="#9BB4D4" text-anchor="middle" letter-spacing="2">STUDY PROGRAM</text>
+</svg>
